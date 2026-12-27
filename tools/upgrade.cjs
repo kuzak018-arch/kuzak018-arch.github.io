@@ -68,6 +68,12 @@ const server = createServer(async (req, res) => {
     await p.getByText('Wolkenzug', { exact: true }).first().waitFor()
     await p.locator('.nav.tutor').click()
     await p.locator('.tutor-layout').waitFor()
+    // A stale Tutor chunk renders the same layout but rejects the full sentence.
+    const quiz = p.locator('.tutor-quiz:visible')
+    await quiz.getByRole('group', { name: 'Немецкие буквы' }).waitFor()
+    await quiz.locator('input').fill('Ich lege das Heft auf den Tisch.')
+    await quiz.locator('input').press('Enter')
+    await quiz.getByText('Засчитано', { exact: true }).waitFor()
     assert.deepEqual(errors, [])
     console.log('Offline upgrade preserved custom word and session, loaded tutor')
   } finally {

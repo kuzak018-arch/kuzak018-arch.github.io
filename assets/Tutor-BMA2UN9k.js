@@ -416,13 +416,19 @@ function Ie(n, t, r, s) {
     }
   );
 }
-const f = (n, t, r, ...s) => ({
-    question: n,
-    answer: t,
-    explanation: r,
-    alternatives: s,
-  }),
-  ee = {
+// Only local single-gap prompts have a known sentence template. Never accept
+// a free-form sentence just because it contains one of the expected words.
+function f(question, answer, explanation, ...alternatives) {
+  const item = { question, answer, explanation, alternatives };
+  const parts = question.replace(/\s+\([^()]*\)$/, "").split("___");
+  if (parts.length === 2) {
+    item.sentences = [answer, ...alternatives].map(
+      (word) => parts[0] + word + parts[1],
+    );
+  }
+  return item;
+}
+const ee = {
     title: "Akkusativ или Dativ?",
     explanation:
       "После in с Akkusativ мы указываем цель перемещения (куда?), с Dativ — место действия (где?). Сравните «Ich gehe in den Park» и «Ich bin im Park». Вставьте определённый артикль.",
@@ -1080,6 +1086,66 @@ function Fe(n) {
       }
     : ee;
 }
+function GermanKeys({ field, onChange }) {
+  const [shift, toggle] = m.useState(false);
+  function insert(letter) {
+    const input = field.current;
+    if (!input || input.readOnly) return;
+    const { value, selectionStart: start, selectionEnd: end } = input;
+    const next = value.slice(0, start) + letter + value.slice(end);
+    if (next.length > input.maxLength) return;
+    input.focus({ preventScroll: true });
+    onChange(next);
+    toggle(false);
+    requestAnimationFrame(() => {
+      if (input === field.current && input.value === next)
+        input.setSelectionRange(start + 1, start + 1);
+    });
+  }
+  return e.jsxs("div", {
+    className: "tutor-letters",
+    role: "group",
+    "aria-label": "Немецкие буквы",
+    // A pointer tap must not dismiss the soft keyboard or lose a selection.
+    onMouseDown: (event) => event.preventDefault(),
+    children: [
+      e.jsx("button", {
+        type: "button",
+        "aria-label": "Заглавные буквы",
+        "aria-pressed": shift,
+        onClick: () => toggle(!shift),
+        children: "⇧",
+      }),
+      Array.from(shift ? "ÄÖÜẞ" : "äöüß", (letter) =>
+        e.jsx("button", {
+          type: "button",
+          lang: "de",
+          onClick: () => insert(letter),
+          children: letter,
+        }, letter),
+      ),
+    ],
+  });
+}
+
+function lessonFeedback(input, item) {
+  const { answer, alternatives = [], sentences } = item;
+  if (!sentences) {
+    return { ...Me(input, answer, alternatives), example: answer, alternatives };
+  }
+  // Keep the sentence shown and read aloud consistent with the accepted variant.
+  const words = [answer, ...alternatives];
+  const index = words.findIndex((word, i) =>
+    Me(input, [word, sentences[i]]).correct,
+  );
+  const selected = Math.max(0, index);
+  return {
+    ...Me(input, [answer, sentences[0]], [...alternatives, ...sentences.slice(1)]),
+    example: sentences[selected],
+    alternatives: words.filter((_, i) => i !== selected),
+  };
+}
+
 function J({ questions, course: t, context: r = "", nextTopic }) {
   // A local retry is deliberately independent of the FSRS schedule.
   const [n, setRound] = m.useState(questions);
@@ -1189,9 +1255,9 @@ function J({ questions, course: t, context: r = "", nextTopic }) {
       ],
     });
   }
-  const N = Me(l, g.answer, g.alternatives),
+  const N = c ? lessonFeedback(l, g) : null,
     k = p.data,
-    h = u ?? (k ? ["correct", "synonym"].includes(k.kind) : N.correct);
+    h = u ?? (k ? ["correct", "synonym"].includes(k.kind) : N?.correct);
   return e.jsxs("form", {
     className: "tutor-quiz stack",
     ref: quizRef,
@@ -1257,7 +1323,7 @@ function J({ questions, course: t, context: r = "", nextTopic }) {
             spellCheck: false,
             enterKeyHint: "done",
             lang: "de",
-            placeholder: "Ваш ответ на немецком",
+            placeholder: g.sentences ? "Слово или вся фраза" : "Ваш ответ на немецком",
             value: l,
             readOnly: c,
             onChange: (j) => o(j.target.value),
@@ -1267,6 +1333,7 @@ function J({ questions, course: t, context: r = "", nextTopic }) {
           !c && e.jsx(ie, { onText: o }),
         ],
       }),
+      !c && e.jsx(GermanKeys, { field: inputRef, onChange: o }),
       c &&
         e.jsxs("div", {
           className: "tutor-result",
@@ -1300,20 +1367,20 @@ function J({ questions, course: t, context: r = "", nextTopic }) {
                   : (k?.explanation ?? (l.trim() ? N.message : "")),
             }),
             e.jsxs("div", {
-              className: "row",
+              className: "row tutor-example",
               children: [
-                e.jsx("b", { lang: "de", children: k?.correction || g.answer }),
-                e.jsx(_, { text: k?.correction || g.answer }),
+                e.jsx("b", { lang: "de", children: k?.correction || N.example }),
+                e.jsx(_, { text: k?.correction || N.example }),
               ],
             }),
             e.jsx("p", { className: "muted", children: g.explanation }),
-            g.alternatives.length > 0 &&
+            N.alternatives.length > 0 &&
               e.jsxs("details", {
                 children: [
                   e.jsx("summary", { children: "Другие варианты" }),
                   e.jsx("p", {
                     lang: "de",
-                    children: g.alternatives.join(" · "),
+                    children: N.alternatives.join(" · "),
                   }),
                 ],
               }),

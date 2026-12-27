@@ -257,3 +257,29 @@
     padding-inline: 13px;
   }
 }
+
+.tutor-letters {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  width: min(100%, 272px);
+  gap: 5px;
+}
+.tutor-letters button {
+  border-radius: 12px;
+  min-height: 44px;
+  font-size: 18px;
+  background: var(--up);
+  touch-action: manipulation;
+}
+.tutor-letters button[aria-pressed="true"],
+.tutor-letters button:active {
+  background: var(--soft);
+  color: var(--accent);
+}
+.tutor-example b {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.tutor-example .icon {
+  flex: none;
+}

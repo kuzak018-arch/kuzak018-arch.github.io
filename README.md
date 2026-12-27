@@ -27,7 +27,7 @@ git diff --check
 Для браузерных тестов нужны Node.js, модуль playwright и Chromium. Путь к браузеру задаётся переменной CHROMIUM и по умолчанию равен /usr/bin/chromium. Скрипты используют временные профили с демонстрационными словами. В тесте проверки предложений ответы ИИ имитируются локально.
 
 ```sh
-for test in check navigation words-check offline-repair practice-test practice-ai-test test-tutor
+for test in check navigation words-check offline-repair practice-test practice-ai-test test-tutor tutor-answers
 do
   node "tools/$test.cjs" || exit 1
 done
