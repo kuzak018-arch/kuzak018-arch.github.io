@@ -1,0 +1,332 @@
+/* Словарь */
+.dictionary-page.stack {
+  gap: 12px;
+}
+.word-search {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.word-search > svg {
+  position: absolute;
+  left: 12px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.word-search input[type="search"]:not([type="checkbox"]) {
+  width: 100%;
+  padding-inline: 38px 33px;
+  appearance: none;
+  background: var(--panel);
+}
+.word-search input[type="search"]::-webkit-search-cancel-button {
+  display: none;
+}
+.word-clear {
+  position: absolute;
+  right: 0;
+  color: var(--muted);
+  font-size: 22px;
+  width: 36px;
+  height: 42px;
+}
+.word-tabs,
+.word-controls,
+.word-practice,
+.word-chips,
+.word-choice,
+.word-bulk,
+.word-empty,
+.word-filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.word-tabs,
+.word-chips,
+.word-bulk {
+  flex-wrap: wrap;
+}
+.word-tabs button,
+.word-chips button {
+  font-size: 14px;
+  min-height: 40px;
+  padding-inline: 14px;
+  color: var(--muted);
+  font-weight: 550;
+  border-radius: 12px;
+}
+.word-tabs button[aria-pressed="true"],
+.word-chips button {
+  color: var(--accent);
+  background: var(--soft);
+}
+.word-chips button {
+  max-width: 100%;
+  font-size: 13px;
+}
+.word-filters {
+  flex-direction: column;
+  align-items: stretch;
+  padding: 16px;
+  gap: 15px;
+}
+.word-controls {
+  color: var(--muted);
+  font-size: 14px;
+  justify-content: flex-end;
+}
+.word-controls .word-choice {
+  font-size: 14px;
+  padding: 8px 11px;
+  background: var(--panel);
+  border-radius: 11px;
+  min-height: 40px;
+}
+.word-controls .icon {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+.word-controls .icon[aria-pressed="true"] {
+  background: var(--soft);
+  border-color: var(--accent);
+}
+.word-count {
+  margin-right: auto;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.word-choice {
+  position: relative;
+  cursor: pointer;
+}
+.word-choice:focus-within {
+  outline: 2px solid var(--accent);
+}
+.word-choice select {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  opacity: 0;
+}
+.word-practice .word-choice {
+  flex: 1;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 14px;
+  min-height: 44px;
+  padding: 8px 12px;
+  justify-content: space-between;
+}
+.word-practice .word-choice span {
+  color: var(--muted);
+}
+.word-practice .btn,
+.word-bulk .btn {
+  flex: none;
+}
+.word-practice .btn svg {
+  width: 15px;
+}
+.word-bulk select {
+  flex: 1;
+  min-width: 150px;
+}
+.word-empty {
+  flex-direction: column;
+  padding: 36px 16px;
+}
+.word-empty h3 {
+  color: var(--text);
+}
+.word-empty p {
+  max-width: 33ch;
+}
+.word-empty .btn {
+  margin-top: 8px;
+}
+.word-editor .word-save {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.word-editor .word-save .primary {
+  flex: 1;
+}
+.word-editor .word-save .btn {
+  min-height: 48px;
+}
+.word-editor .word-duplicate {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: var(--up);
+  border-radius: 13px;
+  gap: 6px;
+  display: grid;
+}
+.word-duplicate .link {
+  justify-content: flex-start;
+  text-align: left;
+  overflow-wrap: anywhere;
+  min-height: 36px;
+}
+.word-duplicate label {
+  cursor: pointer;
+  min-height: 38px;
+}
+.word-editor .word-hint {
+  margin-bottom: 3px;
+  line-height: 1.55;
+}
+.word-editor .word-guesses {
+  gap: 6px;
+}
+.word-guesses button {
+  min-height: 39px;
+  background: var(--soft);
+  padding: 6px 12px;
+  color: var(--accent);
+  border-radius: 11px;
+}
+.word-editor .word-form-title {
+  font-size: 20px;
+  line-height: 1.25;
+}
+.word-editor input[disabled] {
+  opacity: 0.66;
+}
+.word-view > div:first-child > div {
+  min-width: 0;
+}
+.word-view h2 > span {
+  min-width: 0;
+}
+@media (min-width: 901px) {
+  .dictionary-page.stack {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+  .dictionary-page > * {
+    grid-column: span 2;
+  }
+  .dictionary-page .word-tabs,
+  .dictionary-page .word-controls {
+    grid-column: span 1;
+  }
+  .word-practice {
+    justify-content: flex-end;
+  }
+  .word-practice .word-choice {
+    max-width: 300px;
+  }
+  .word-practice .btn {
+    min-width: 135px;
+  }
+}
+@media (max-width: 900px) {
+  .word-editor .word-save {
+    position: sticky;
+    bottom: -1px;
+    z-index: 2;
+    background: var(--panel);
+    padding-block: 6px;
+    box-shadow: 0 6px var(--panel);
+  }
+  .word-tabs button,
+  .word-chips button {
+    min-height: 44px;
+  }
+  .word-editor .word-save .btn {
+    padding-inline: 12px;
+  }
+  .word-editor :is(input, textarea, summary) {
+    scroll-margin-block: 74px;
+  }
+  .word-controls .word-choice {
+    min-height: 44px;
+  }
+}
+@media (max-width: 680px) {
+  .dictionary-page.stack {
+    gap: 10px;
+  }
+  .word-tabs {
+    gap: 0;
+    justify-content: space-between;
+  }
+  .word-tabs button {
+    font-size: clamp(12px, 3.55vw, 14px);
+    padding-inline: clamp(5px, 1.7vw, 10px);
+  }
+  .word-controls {
+    margin-top: -3px;
+  }
+  .word-controls .word-choice {
+    background: transparent;
+  }
+  .word-practice .btn {
+    padding-inline: 13px;
+    gap: 7px;
+  }
+  .word-practice .word-choice {
+    font-size: 13px;
+    gap: 4px;
+    padding-inline: 10px;
+  }
+  .word-editor .word-form-title {
+    font-size: 18px;
+  }
+  .word-editor .word-save .btn {
+    font-size: 13px;
+  }
+  .word-editor .word-imports {
+    gap: 4px;
+  }
+  .word-search input[type="search"]:not([type="checkbox"]) {
+    padding-right: 7px;
+  }
+  .word-search
+    input[type="search"]:not([type="checkbox"]):not(:placeholder-shown) {
+    padding-right: 33px;
+  }
+  .word-search input::placeholder {
+    font-size: 14px;
+  }
+}
+@media (max-width: 350px) {
+  .word-practice .btn svg {
+    display: none;
+  }
+  .word-practice .btn {
+    padding-inline: 10px;
+  }
+  .word-filters .grid2 {
+    grid-template-columns: 1fr;
+  }
+  .word-tabs button {
+    font-size: 11.5px;
+    padding-inline: 5px;
+  }
+  .word-search input[type="search"]:not([type="checkbox"]) {
+    padding-left: 12px;
+  }
+  .word-search > svg {
+    display: none;
+  }
+}
+.word-editor .word-save p {
+  flex-basis: 100%;
+}
+
+.dictionary-page .entry-content,
+.word-editor .word-form-title,
+.word-duplicate,
+.word-view {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

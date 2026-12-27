@@ -533,4 +533,781 @@ Berlin|Берлин|Morgen fahren wir nach Berlin.|Завтра мы едем в
 `).map(u=>u.split("|")),sd=l=>l.normalize("NFC").trim().replace(/\s+/gu," ").replace(/^[\p{P}„“]+|[\p{P}“”]+$/gu,"").trim(),Nn=l=>sd(l).toLowerCase().replaceAll("ё","е"),b0=l=>l.replaceAll("ä","ae").replaceAll("ö","oe").replaceAll("ü","ue").replaceAll("ß","ss"),du=(l="")=>l.split(";").filter(Boolean);function cr(l,u,r,c,f,d="A1"){const[m,...g]=du(u);return{lemma:l,translation:m,example:r,exampleRu:c,pos:f,level:d,meanings:g.join("; ")}}const S0={Abenteuer:"Wir suchen ein Abenteuer in den Bergen. — Мы ищем приключений в горах.",gehen:"Gestern bin ich zu Fuß gegangen. — Вчера я шёл пешком.",Schule:"Nach der Schule treffen wir uns im Park. — После школы мы встретимся в парке.",schnell:"Kannst du bitte etwas langsamer sprechen? Du sprichst zu schnell. — Можешь говорить помедленнее? Ты говоришь слишком быстро.",Bahnhof:"Wir treffen uns vor dem Bahnhof. — Встретимся перед вокзалом.",lernen:"Ich habe gestern für die Prüfung gelernt. — Вчера я готовился к экзамену.",Buch:"Ich leihe mir zwei Bücher aus. — Я беру две книги на время.",wichtig:"Was ist dir am wichtigsten? — Что для тебя важнее всего?",Zeit:"Ich nehme mir Zeit für meine Freunde. — Я нахожу время для друзей.",helfen:"Du hast mir sehr geholfen. — Ты мне очень помог.",Haus:"Zwischen den Häusern ist ein Garten. — Между домами есть сад.",verstehen:"Hast du die Frage verstanden? — Ты понял вопрос?"},lu=new Map,Rf=new Map,Qa=new Map,tu=new Map;function or(l,u){S0[l.lemma]&&(l.examples=S0[l.lemma]),lu.set(sd(l.lemma),l);const r=Nn(l.lemma);(!Rf.has(r)||r===l.lemma)&&Rf.set(r,l);for(const c of[l.lemma,...u]){const f=Nn(c);f&&(Qa.has(f)||Qa.set(f,l),Qa.has(b0(f))||Qa.set(b0(f),l),tu.has(f)||tu.set(f,l.lemma))}for(const c of[l.translation,...du(l.meanings).map(f=>f.trim())]){const f=Nn(c);lu.set(c,lu.get(c)??l),Qa.has(f)||Qa.set(f,l),tu.has(f)||tu.set(f,l.lemma)}}function NE(l){return l==="Mensch"?"Menschen":l==="Name"?"Namens":/(s|ß|z|x)$/i.test(l)?l+"es":/(er|el|en|e|o|y|a|u|ing|um|tag|Mittwoch|Termin|Internet|Stundenplan|Ticket|Problem|Ziel)$/i.test(l)?l+"s":l+"es"}const T1={Abenteuer:"ein Abenteuer erleben — пережить приключение",Haus:"zu Hause — дома · nach Hause — домой",Schule:"zur Schule gehen — ходить в школу",Bahnhof:"am Bahnhof — на вокзале",Buch:"ein Buch lesen — читать книгу",Zeit:"Zeit haben — располагать временем · sich Zeit nehmen — выделить время",Freund:"mit einem Freund — с другом",Entscheidung:"eine Entscheidung treffen — принять решение",Aufgabe:"eine Aufgabe lösen — решить задачу",Frage:"eine Frage stellen — задать вопрос",Wort:"das Wort ergreifen — взять слово",Prüfung:"eine Prüfung bestehen — сдать экзамен",Fehler:"einen Fehler machen — допустить ошибку",gehen:"spazieren gehen — идти гулять",lernen:"auswendig lernen — учить наизусть",verstehen:"sich gut verstehen — ладить",helfen:"bei den Hausaufgaben helfen — помогать с домашним заданием"};for(const[l,u,r,c,f,d,m]of rr(TE)){const[g,v]=l.split(" "),p=g==="die"?v:NE(v),N=u&&!/[ns]$/.test(u)?u+"n":u,S=["Gen. "+(g==="die"?"der":"des")+" "+p,N?"Dat. Pl. den "+N:"",v==="Wort"?"Wörter — отдельные слова, Worte — высказывание или обращение.":""].filter(Boolean).join(" · "),D={...cr(v,r,c,f,"Существительное",d),article:g,plural:u,grammar:S,collocations:T1[v]||""},x=[...du(m),l,p,u,N],B=v==="Name"?"Namen":v==="Mensch"?"Menschen":v;for(const H of g==="der"?["ein","einen","den","dem","einem"]:g==="die"?["eine","der","einer"]:["ein","dem","einem"])x.push(H+" "+(H==="ein"?v:B));g!=="die"&&(x.push("des "+p,"eines "+p),p===v+"es"&&!/(s|ß|z|x)$/i.test(v)&&x.push(v+"s","des "+v+"s")),u&&x.push("die "+u,"der "+u,"den "+N),or(D,x)}function _E(l,u,r,c,f){const[d,m]=u.split(" "),[g]=r.split(" "),v=l.slice(m?.length??0).replace(/en$/,""),p=/(?:s|ß|z)t$/.test(d)?d:d.endsWith("t")?d.slice(0,-1)+"st":d+"st",S=[...l==="sein"?["ist","bin","bist","sind","seid"]:[d,p,v+"e",v+(/(?:[td]|chn|ffn)$/.test(v)?"et":"t")],g,g+(g.endsWith("e")?"n":"en"),g+(/[td]$/.test(g)?"est":/(?:s|ß|z)$/.test(g)?"t":"st"),g+(/[td]$/.test(g)?"et":"t")],D=[c,...(f==="sein"?["bin","bist","ist","sind","seid"]:["habe","hast","hat","haben","habt"]).map(x=>x+" "+c)];return m&&D.push(v+"en "+m,m+"zu"+v+"en"),D.concat(m?S.flatMap(x=>[m+x,x+" "+m]):S)}for(const[l,u,r,c,f,d,m,g,v,p,N]of rr(OE)){const[S,D="haben"]=c.split(" "),[,x]=u.split(" "),B={...cr(l,f,d,m,"Глагол",g),present:u,past:r,participle:S,auxiliary:D,government:v||"",prefix:x||"",grammar:N||"",reflexive:v?.includes("sich ")?v:"",collocations:T1[l]||""};or(B,[...du(p),..._E(l,u,r,S,D)])}for(const[l,u,r,c,f,d,m,g]of rr(ME)){const p=[l==="hoch"?"hoh":l==="teuer"?"teur":l==="müde"?"müd":l,u,r.replace(/^am /,"").replace(/en$/,"")].flatMap(N=>["e","en","er","em","es"].map(S=>N+S));or({...cr(l,c,f,d,"Прилагательное",g),comparative:u,superlative:r,collocations:m},[u,r,...p])}for(const[l,u,r,c,f="Фраза",d,m,g]of rr(CE))or({...cr(l,u,r,c,f,d),grammar:g||""},du(m));const kf=new Map;for(const l of new Set(lu.values())){const u={lemma:l.example,translation:l.exampleRu,pos:"Предложение",level:l.level};for(const r of[l.example,l.exampleRu])kf.has(Nn(r))||kf.set(Nn(r),u)}function fr(l){if(!l||l.length>500)return;const u=l.trim(),r=Nn(u),c=lu.get(sd(u))??Rf.get(r)??Qa.get(r)??kf.get(r);if(c)return{...c,original:u}}function xE(l,u,r){if(Math.abs(l.length-u.length)>r)return r+1;let c=Array.from({length:u.length+1},(d,m)=>m),f=c;for(let d=1;d<=l.length;d++){const m=[d];let g=d;for(let v=1;v<=u.length;v++){let p=Math.min(c[v]+1,m[v-1]+1,c[v-1]+ +(l[d-1]!==u[v-1]));d>1&&v>1&&l[d-1]===u[v-2]&&l[d-2]===u[v-1]&&(p=Math.min(p,f[v-2]+1)),m.push(p),g=Math.min(p,g)}if(g>r)return r+1;f=c,c=m}return c[u.length]}function G3(l){if(!l||l.length>80||fr(l))return[];const u=Nn(l).replace(/^(der|die|das) /,"");if(u.length<3)return[];const r=new Map,c=u.length>6?2:1;for(const[f,d]of tu){if(Math.abs(f.length-u.length)>c&&!f.startsWith(u))continue;const m=f.startsWith(u)&&Nn(d)===f,g=xE(u,f,c);if(g<=c||m){const v=m?.25:g+(f===Nn(d)?0:.1);r.set(d,Math.min(r.get(d)??1/0,v))}}return[...r].sort((f,d)=>f[1]-d[1]).slice(0,4).map(([f])=>f)}const RE=["Abenteuer","gehen","Schule","schnell","Bahnhof","lernen","Buch","wichtig","Zeit","helfen","Haus","verstehen"].map(l=>({...fr(l),collection:"Стартовый набор"})),Za=(l,u)=>`${l}:${u}`,w0=LS([jv(),GS({offset:!0}).transform(l=>new Date(l)).pipe(jv())]),rd=nu().min(0).max(864e13),kE=cu(Object.keys(DE)),O1={wordId:ou(),skill:kE,updatedAt:rd,deleted:Ya().optional()},ar=_e({...O1,id:Ze(),firstAt:rd.optional(),card:_e({stability:Gt().min(0).max(36500),difficulty:Gt().min(0).max(10),dueAt:w0,lastReviewAt:w0.nullable(),reps:nu().nonnegative(),lapses:nu().nonnegative(),state:er([0,1,2,3]),scheduleStatus:cu(["new","learning","review"]),scheduledDays:Gt().nonnegative().max(36500),learningStep:nu().min(0).max(1)}).refine(l=>l.state===Kl.New?l.scheduleStatus==="new"&&l.reps===0:l.lastReviewAt!==null&&l.dueAt>=l.lastReviewAt&&l.stability>0&&l.difficulty>=1&&l.reps>0&&l.lapses<=l.reps&&l.scheduleStatus===(l.state===Kl.Review?"review":"learning"),"Некорректное состояние FSRS")}).refine(l=>l.id===Za(l.wordId,l.skill),"Несовместимый ключ навыка"),M1=_e({...O1,id:ou(),at:rd,rating:er([1,2,3,4]),correct:Ya(),error:Ze().max(1e3).optional(),before:ar.optional(),after:ar,retention:Gt().min(0).max(1).optional(),retrievability:Gt().min(0).max(1).optional()}).refine(l=>l.after.id===Za(l.wordId,l.skill)&&(!l.before||l.before.id===l.after.id),"Навык и событие не совпадают"),jE=QS({model:YS,chrono:KS}).use(ZS,XS,FS,JS,WS,IS);function cd(l){return jE.create({config:{weights:[...VS],enableShortTerm:!0,numRelearningSteps:1,desiredRetention:l,fractionalDays:!1,learningSteps:["1m","10m"],relearningSteps:["10m"],allowModelOverride:!1}})}const A0=cd(.9);function jf(l){return Number.isFinite(l)?Math.min(.99,Math.max(.7,l)):.9}function C1(l,u=Date.now()){const r=l?.card;return!r?.lastReviewAt||!r.stability||l?.deleted?0:A0.model.forgettingCurve(r,Math.max(0,A0.chrono.difference(r.lastReviewAt,new Date(u))))}function UE(l){const u=Math.max(1,Math.round(l/6e4));return u<60?u+" мин":u<1440?Math.round(u/60)+" ч":Math.round(u/1440)+" дн."}function Q3(l,u=.9,r=Date.now()){const c=cd(jf(u)),f=new Date(r),d=l&&!l.deleted?l.card:c.newCard({now:f});return Array.from(c.preview({card:d,now:f}),m=>UE(m.card.dueAt.getTime()-r))}function V3(l,u,r=.9,c,f=Date.now()){const{word:{id:d},skill:m}=l,g=l.unit?.deleted?void 0:l.unit,v=Za(d,m);if(g&&g.id!==v)throw new Error("Слово или навык изменились");const p=cd(jf(r)),N=new Date(f),S=g?.card??p.newCard({now:N}),D=p.review({card:S,grade:u,now:N}),x={id:v,wordId:d,skill:m,card:D.card,firstAt:g?.firstAt??f,updatedAt:f};return{id:crypto.randomUUID(),wordId:d,skill:m,at:f,updatedAt:f,before:g,after:x,rating:u,error:c,correct:u>1&&!c,retention:jf(r),retrievability:C1(g,f)}}const Va=["Новое","Изучается","Закрепляется","Запомнено","Нужна практика"];function N1(l,u=Date.now()){if(!l||l.deleted||l.card.state===Kl.New)return Va[0];const{state:r,stability:c,reps:f,lastReviewAt:d}=l.card;return r===Kl.Relearning||r===Kl.Review&&C1(l,u)<.75?Va[4]:r===Kl.Learning?Va[1]:f>=3&&c>=21&&d&&l.firstAt!==void 0&&d.getTime()-l.firstAt>=7*864e5?Va[3]:Va[2]}function Ka(l){const u=new Date(l);return[u.getFullYear(),String(u.getMonth()+1).padStart(2,"0"),String(u.getDate()).padStart(2,"0")].join("-")}function ru(l,u=0){const r=new Date(l);return new Date(r.getFullYear(),r.getMonth(),r.getDate()+u).getTime()}const of=["words","units","reviews"];class BE extends Qf{constructor(u="guest"){super("wort-"+u),this.account=u,this.version(1).stores({words:"id,lemma,createdAt,updatedAt,collection",units:"id,wordId,skill,[wordId+skill],card.dueAt",reviews:"id,wordId,skill,at,[wordId+skill]",meta:"key"}),this.version(2).stores({outbox:"key",versions:"key",conflicts:"nonce,at"}).upgrade(async r=>{if(u!=="guest")for(const c of of){const f=await r.table(c).toCollection().primaryKeys();await r.table("outbox").bulkPut(f.map(d=>({key:c+"/"+d,nonce:crypto.randomUUID()})))}}),u!=="guest"&&this.trackChanges()}account;pulling=new WeakSet;trackChanges(){this.use({stack:"dbcore",name:"wort-outbox",create:u=>({transaction(r,c,f){return u.transaction(c==="readwrite"&&!r.includes("outbox")&&of.some(d=>r.includes(d))?[...r,"outbox"]:r,c,f)}})});for(const u of of){const r=(f,d)=>{this.pulling.has(f.idbtrans)||f.idbtrans.objectStore("outbox").put({key:u+"/"+d,nonce:crypto.randomUUID()})},c=this.table(u);c.hook("creating",function(f,d,m){this.onsuccess=()=>r(m,d.id)}),c.hook("updating",function(f,d,m,g){this.onsuccess=()=>r(g,d)}),c.hook("deleting",function(f,d,m){this.onsuccess=()=>r(m,f)})}}}let V=new BE;async function Y3(l){l.length&&await V.transaction("rw",V.words,V.reviews,V.units,async()=>{await V.reviews.where("wordId").anyOf(l).delete(),await V.units.where("wordId").anyOf(l).delete(),await V.words.bulkDelete(l)})}async function K3(){await V.transaction("rw",V.tables,async()=>{await Promise.all([V.words.clear(),V.reviews.clear(),V.units.clear(),V.meta.clear(),V.conflicts.clear()]),await V.meta.put({key:"initialized",value:!0})})}function ff(l,u){return{...l,id:Za(u,l.skill),wordId:u}}async function Z3(l,u){if(l===u)throw new Error("Выберите две разные карточки");await V.transaction("rw",V.words,V.units,V.reviews,async()=>{const[r,c]=await V.words.bulkGet([l,u]);if(!r||!c)throw new Error("Карточка уже удалена");for(const d of Object.keys(ti))r[d]||=c[d];if(r.tags=Array.from(new Set([r.tags,c.tags].flatMap(d=>d.split(",").map(m=>m.trim()).filter(Boolean)))).join(", "),r.tags.length>8e3)throw new Error("Слишком много тегов");r.favorite||=c.favorite,r.pending=!r.translation.trim(),r.updatedAt=Date.now();const f=await V.units.where("wordId").equals(u).toArray();for(const d of f){const m=ff(d,l),g=await V.units.get(m.id);(!g||g.deleted||!m.deleted&&(m.card.reps>g.card.reps||m.card.reps===g.card.reps&&m.updatedAt>g.updatedAt))&&await V.units.put(m)}await V.reviews.where("wordId").equals(u).modify(d=>{d.wordId=l,d.before&&(d.before=ff(d.before,l)),d.after=ff(d.after,l),d.updatedAt=Date.now()}),await V.words.put(r),await V.units.where("wordId").equals(u).delete(),await V.words.delete(u)})}async function X3(l){await V.transaction("rw",V.units,V.reviews,async()=>{const u=await V.reviews.get(l.id);if(!u||u.deleted)throw new Error("Оценка уже отменена");const r=await V.units.get(u.after.id);if(!r||r.updatedAt!==u.after.updatedAt||r.card.reps!==u.after.card.reps||+r.card.dueAt!=+u.after.card.dueAt)throw new Error("Расписание уже изменилось, отмена невозможна");u.before?await V.units.put(u.before):await V.units.delete(u.after.id),await V.reviews.delete(u.id)})}var HE=$S();const _1=BS(HE),lr=Object.keys(ti),x1=_e({format:er("wort"),version:er(1),words:ct(sr),units:ct(ar),reviews:ct(M1)});function Uf(l){try{const u=new URL(l);if(!["http:","https:"].includes(u.protocol))return"";let r=!!(u.username||u.password);u.username="",u.password="";for(const c of Array.from(u.searchParams.keys()))/^(?:api[_-]?key|token|access_token|refresh_token|password|authorization|signature|x-amz-signature)$/i.test(c)&&(u.searchParams.delete(c),r=!0);return r?u.href:l}catch{return""}}function R1(l){const u=sr.parse(l);return u.url=Uf(u.url),dr(u)}function dr(l){if(!l.lemma.trim()||!l.original.trim())throw new Error("Слово не может быть пустым");if(l.url&&!Uf(l.url))throw new Error("Поддерживаются ссылки HTTP и HTTPS");if(l.url&&(l.url=Uf(l.url)),Math.abs(l.createdAt)>864e13||Math.abs(l.updatedAt)>864e13)throw new Error("Недопустимая дата");return l}function qE(l){const u=new Set(l.words.map(r=>dr(r).id));if(u.size!==l.words.length||new Set(l.units.map(r=>r.id)).size!==l.units.length||new Set(l.reviews.map(r=>r.id)).size!==l.reviews.length)throw new Error("Повторяющийся идентификатор в копии");if(l.units.some(r=>!u.has(r.wordId))||l.reviews.some(r=>!u.has(r.wordId)))throw new Error("В копии отсутствует карточка для одного из повторений");return l}async function F3(l,u){return V.transaction("r",V.words,V.reviews,V.units,async()=>{const r=(await V.words.toArray()).filter(m=>!m.deleted&&!0).map(R1);if(l==="json"){const m=new Set(r.map(p=>p.id)),[g,v]=await Promise.all([V.units.toArray(),V.reviews.toArray()]);return JSON.stringify(x1.parse({format:"wort",version:1,words:r,units:g.filter(p=>!p.deleted&&m.has(p.wordId)),reviews:v.filter(p=>!p.deleted&&m.has(p.wordId))}))}const c=l==="anki",f=c?r.map(m=>[z1(m),m.translation,m.example,m.tags.replaceAll(","," ")]):[lr,...r.map(m=>lr.map(g=>m[g]))];return(c?`#separator:tab
 #html:false
 #tags column:4
-`:"\uFEFF")+_1.unparse(f,{delimiter:l==="csv"?",":"	",escapeFormulae:/^[\s\u0000-\u001f]*[=+@\-]/})})}function Bf(l){const u=l.lemma?.trim()||l.original?.trim()||"";if(!u)throw new Error("Пропущено слово");const r=u.match(/^(der|die|das)\s+(\S+)$/i),c=fr(u)||{},f=c.lemma??r?.[2]??u,d=c.article??r?.[1].toLowerCase()??"",m=l.translation?.trim()||c.translation||"";return dr(su({...c,...l,lemma:l.original?u:f,original:l.original||u,article:l.article??d,translation:m,pending:!m}))}const Hf=new Map([["de","lemma"],["german","lemma"],["немецкий","lemma"],["deutsch","lemma"],["front","lemma"],["word","lemma"],["слово","lemma"],["ru","translation"],["russian","translation"],["русский","translation"],["back","translation"],["trans","translation"]]);for(const l of lr)Hf.set(Lt(l),l),Hf.set(Lt(ti[l]),l);function LE(l){const u=l.replace(/^(#(?:separator|html|tags column|columns|deck column|notetype column|guid column):[^\n]*\n)+/i,""),c=u.split(/\r?\n/,1)[0].replace(/"(?:[^"]|"")*"/g,""),f=c.includes("	")?"	":c.match(/[,;]/)?.[0]??",",d=_1.parse(u,{delimiter:f,skipEmptyLines:"greedy"});if(d.errors.length)throw new Error("Неверные кавычки в строке "+((d.errors[0].row??0)+1));const m=d.data;if(!m.length)throw new Error("Нет строк для импорта");let g=m[0].map(v=>Hf.get(Lt(v)));return(g.includes("lemma")||g.includes("original"))&&g.includes("translation")?m.shift():g=["lemma","translation","example","tags"],m.map(v=>{const p={};return g.forEach((N,S)=>{N&&v[S]!=null&&(p[N]=v[S].trim())}),Bf(p)})}function GE(l,u){if(l.length>5e7)throw new Error("Размер файла превышает 50 млн символов");const r=l.trim(),c=r.startsWith("{")||r.startsWith("["),f=c?JSON.parse(r):null;if(c&&!Array.isArray(f))return qE(x1.parse(f));if(u)throw new Error("Для восстановления нужна полная копия Wort в JSON");const d=Array.isArray(f)?f.map(m=>{if(typeof m=="string")return Bf({lemma:m});if(!m||typeof m!="object")throw new Error("Ожидается список слов");return Bf(Object.fromEntries(lr.filter(g=>typeof m[g]=="string").map(g=>[g,m[g]])))}):LE(r);if(!d.length)throw new Error("Нет слов для импорта");return{format:"wort",version:1,words:d,units:[],reviews:[]}}function E0(l){return JSON.stringify([Lt(z1(l)),Lt(l.translation)])}function qf(l,u){return{...l,id:Za(u,l.skill),wordId:u}}function QE(l,u){return{...l,wordId:u,before:l.before&&qf(l.before,u),after:qf(l.after,u)}}async function J3(l,u="merge"){let r;try{r=GE(l,u==="replace")}catch(c){throw c instanceof PS?new Error("Некорректные данные в поле "+c.issues[0]?.path.join(".")):c instanceof SyntaxError?new Error("Некорректный JSON"):c}return V.transaction("rw",V.words,V.units,V.reviews,V.meta,async()=>{if(u==="replace")return await V.words.clear(),await V.units.clear(),await V.reviews.clear(),await V.meta.delete("session"),await V.words.bulkAdd(r.words),await V.units.bulkAdd(r.units),await V.reviews.bulkAdd(r.reviews),{added:r.words.length,skipped:0};const c=await V.words.toArray(),f=new Set(c.map(D=>D.id)),d=new Map(c.map(D=>[E0(D),D.id])),m=new Map,g=[];for(const D of r.words){const x=E0(D),B=f.has(D.id)?D.id:d.get(x);m.set(D.id,B??D.id),B||(g.push(D),d.set(x,D.id))}await V.words.bulkAdd(g);const v=new Map;for(const D of r.units){const x=qf(D,m.get(D.wordId));(v.get(x.id)?.updatedAt??-1/0)<x.updatedAt&&v.set(x.id,x)}const p=Array.from(v.values()),N=await V.units.bulkGet(p.map(D=>D.id));await V.units.bulkPut(p.filter((D,x)=>!N[x]||N[x].updatedAt<D.updatedAt));const S=await V.reviews.bulkGet(r.reviews.map(D=>D.id));return await V.reviews.bulkAdd(r.reviews.filter((D,x)=>!S[x]).map(D=>QE(D,m.get(D.wordId)))),{added:g.length,skipped:r.words.length-g.length}})}const D0=void 0,VE=URL.canParse(D0)?new URL(D0):null,W3=!1;""+VE?.host;async function YE(){throw new Error("Для входа настройте Supabase")}async function KE(){return null}async function ZE(){}const XE=_e({key:Ze().regex(/^(?:words|units|reviews)\/[a-zA-Z0-9:-]{36,70}$/),version:ou(),change_no:nu().positive().optional(),payload:x0()});function k1(l,u){const[r,c]=l.split("/");if(u===null)return null;const f=r==="units"?ar.parse(u):r==="reviews"?M1.parse(u):dr(sr.parse(u));if(f.id!==c)throw new Error("Идентификаторы данных не совпадают");return f}async function FE(l,u){return l.transaction("r",l.tables,async()=>{const[r,c]=await Promise.all([l.outbox.bulkGet(u),l.versions.bulkGet(u)]);return Promise.all(r.flatMap((f,d)=>{if(!f)return[];const{key:m,nonce:g}=f,[v,p]=m.split("/");return[l.table(v).get(p).then(N=>({key:m,version:g,base:c[d]?.version??null,payload:v==="words"&&N?R1(N):k1(m,N??null)}))]}))})}async function JE(l,u){const r={sent:0,received:0,conflicts:0},c=50;async function f(g,v){const p=ct(XE).parse(g);if(!v&&p.some((S,D)=>!S.change_no||S.change_no<=(p[D-1]?.change_no??0)))throw new Error("Сервер вернул неверный порядок изменений");const N=new Map(v?.map(S=>[S.key,S]));if(v&&(new Set(p.map(S=>S.key)).size!==p.length||v.length!==p.length||p.some(S=>!N.has(S.key))))throw new Error("Сервер подтвердил неполный пакет");return await l.transaction("rw",l.tables,async S=>{l.pulling.add(S.idbtrans);for(const D of p){const{key:x,version:B}=D,[H,R]=x.split("/"),q=await l.versions.get(x),K=await l.outbox.get(x),L=N.get(x);if(L&&B===L.version){if((q?.version??null)!==L.base&&q?.version!==B)continue;await l.versions.put({key:x,version:B}),K?.nonce===L.version&&await l.outbox.delete(x),r.sent++;continue}if(K&&K.nonce!==L?.version||L&&(!K||(q?.version??null)!==L.base)||!L&&q?.version===B)continue;const F=k1(x,D.payload);L&&(await l.conflicts.add({key:x,nonce:L.version,at:Date.now(),data:L.payload}),await l.outbox.delete(x),r.conflicts++),F===null?await l.table(H).delete(R):await l.table(H).put(F),await l.versions.put({key:x,version:B}),r.received++}!v&&p.length&&await l.meta.put({key:"syncCursor",value:p.at(-1).change_no})}),p}const d=await l.outbox.toCollection().primaryKeys();for(let g=0;g<d.length;g+=c){const v=await FE(l,d.slice(g,g+c));v.length&&await f(await u.push(v),v)}let m=Number((await l.meta.get("syncCursor"))?.value??0);for(;;){const g=await f(await u.pull(m,c));if(g.length<c)break;const v=g[g.length-1].change_no;if(v<=m)throw new Error("Сервер повторил страницу");m=v}return r}async function z0(l){const u=await YE(),r=l.account;if(r==="guest"||!await ZE())throw new Error("Сначала войдите в аккаунт");return JE(l,{async push(c){const{data:f,error:d}=await u.rpc("wort_push",{account:r,batch:c}).abortSignal(AbortSignal.timeout(3e4));if(d)throw d;return f},async pull(c,f){const{data:d,error:m}=await u.from("wort_state").select("key,version,payload,change_no").eq("owner_id",r).gt("change_no",c).order("change_no").limit(f).abortSignal(AbortSignal.timeout(3e4));if(m)throw m;return d}})}let df;function WE(){const l=V;return df??=(navigator.locks?navigator.locks.request("sync-"+l.name,async()=>await z0(l)).then(u=>u):z0(l)).finally(()=>{df=void 0}),df}const Ws=l=>Lt(l).replace(/[.!?…]+$/u,"").trim().replaceAll("ё","е"),T0=/^(der|die|das|dem|den|des|ein|eine|einer|eines|einem|einen)(?: |$)/u;function j1(l,u){if(Math.abs(l.length-u.length)>1||Math.max(l.length,u.length)<4)return!1;if(l.length<u.length)return j1(u,l);let r=0;for(;r<l.length&&l[r]===u[r];)r++;return l.length>u.length?l.slice(r+1)===u.slice(r):l.slice(r+1)===u.slice(r+1)||l[r]===u[r+1]&&l[r+1]===u[r]&&l.slice(r+2)===u.slice(r+2)}function I3(l,u,r=[]){const c=Ws(l),f=(Array.isArray(u)?u:[u]).map(Ws).filter(Boolean);if(!c)return{correct:!1,error:"Нет ответа",message:"Вспомните слово или откройте ответ."};if(f.includes(c))return{correct:!0,message:"Верно!"};if(r.some(g=>Ws(g)===c))return{correct:!0,message:"Подходит и этот вариант."};const d=f.concat(r.map(Ws).filter(Boolean));if(d.some(g=>g.replace(T0,"")===c.replace(T0,"")))return{correct:!1,error:"Артикль",message:"Проверьте артикль, род и падеж."};if(d.some(g=>j1(c,g)))return{correct:!1,error:"Опечатка",message:"Похоже на опечатку. Сравните написание с образцом."};const m=g=>g.split(" ").sort().join(" ");return c.includes(" ")&&d.some(g=>m(g)===m(c))?{correct:!1,error:"Порядок слов",message:"Слова совпали. Проверьте позицию глагола и порядок слов."}:{correct:!1,error:"Другой ответ",message:"Ответ отличается от образца. Если ваш вариант подходит, скорректируйте оценку."}}function IE(l){const u=[];function r(f,d){d.trim()&&u.push({prompt:l.lemma+" · "+f,answer:d})}if(r("Partizip II",l.participle),r("Präteritum, er/sie/es",l.past),r("Präsens, er/sie/es",l.present),r("Вспомогательный глагол в Perfekt",l.auxiliary),r("Отделяемая приставка",l.prefix),r("Сравнительная степень",l.comparative),r("Превосходная степень",l.superlative),l.plural){const f=l.plural.replace(/^die /i,"");u.push({prompt:l.lemma+" · множественное число",answer:[f,"die "+f]})}if(["der","die","das"].includes(l.article)&&(r("Определённый артикль, Akkusativ ед. ч.",l.article==="der"?"den":l.article),r("Определённый артикль, Dativ ед. ч.",l.article==="die"?"der":"dem"),r("Определённый артикль, Genitiv ед. ч.",l.article==="die"?"der":"des")),l.government){const f=l.government.match(/\b(an|auf|um|aus|in|zu|mit|von|über|nach|vor|für|bei|gegen|unter|durch|als)\b/iu);f&&r("Вставьте предлог · "+l.government.replace(f[0],"___"),f[0])}const c=l.example.replace(/[.?!]+$/,"").split(/\s+/);if(c.length>=4&&c.length<=12&&!/[,:;.!?]/.test(c.join(" "))&&l.exampleRu){const f=[...c.slice(1).reverse(),c[0]];u.push({prompt:"Восстановите порядок слов из примера · "+l.exampleRu+" · "+f.join(" / "),answer:l.example})}return u}function $E(l,u,r){const c=[l.lemma,l.original,l.participle,l.past,l.present,l.plural,l.comparative,l.superlative];for(const f of c){if(!f||f.length>120||Lt(f)===Lt(u))continue;const d=new RegExp("(?<![\\p{L}\\p{N}])"+f.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![\\p{L}\\p{N}])","giu"),m=u.match(d);if(!m)continue;const g=u.replace(d,"___");if(new RegExp("\\p{L}","u").test(g))return{prompt:g+" · "+(r||l.translation),answer:m[0]}}}function PE(l,u,r=0){const c=[];if(u==="grammar"&&c.push(...IE(l)),u==="article"&&["der","die","das"].includes(l.article)&&c.push({prompt:l.lemma,answer:l.article}),u==="context"||u==="cloze"){for(const[f,d]of[[l.example,l.exampleRu],[l.context,l.contextRu]])if(f.trim())if(u==="context")d.trim()&&c.push({prompt:f,answer:d});else{const m=$E(l,f,d);m&&c.push(m)}}return c[r%c.length]}const e3={read:15,recall:25,listen:30,article:10,grammar:25,cloze:25,sentence:60,context:40,spell:25},Lf=l=>e3[l.skill]+(l.unit?0:10);function t3(l){return Math.ceil(l.reduce((u,r)=>u+Lf(r),0)/60)}function n3(l,u){return["article","grammar","cloze","context"].includes(u)?!!PE(l,u):!0}function a3(l,u,r,c){if(l!=="mixed")return[l];if(!u.length)return["read"];const f=u.map(m=>m.skill);return u.some(m=>m.updatedAt>r-864e5)||(u.find(m=>m.skill==="read")?.card.scheduleStatus==="review"&&!f.includes("recall")?f.push("recall"):!f.includes("cloze")&&u.some(m=>(c.get(m.id)?.size??0)>=2)&&f.push("cloze")),f}function O0(l,u,r,c={}){const{skill:f="read",now:d=Date.now(),newLimit:m=20,reviewLimit:g=100,minutes:v=0}=c,p=ru(d),N=new Set,S=new Set,D=new Set,x=new Set,B=new Map;for(const _ of r)if(!(_.deleted||_.at>d)&&(_.at>=p?_.before?_.before.card.scheduleStatus==="review"&&N.add(_.after.id):(S.add(_.wordId),D.add(_.after.id)):x.add(_.wordId),!_.correct)){const W=B.get(_.after.id)??new Set;W.add(Ka(_.at)),B.set(_.after.id,W)}for(const _ of x)S.delete(_);const H=D.size-S.size,R=new Map,q=new Map;for(const _ of u){if(_.deleted)continue;const W=R.get(_.wordId)??[];W.push(_),R.set(_.wordId,W),q.set(_.id,_)}const K=[];for(const _ of l)if(!(_.deleted||_.archived||!_.lemma.trim()||!_.translation.trim()))for(const W of a3(f,R.get(_.id)??[],d,B)){const fe=Za(_.id,W),he=q.get(fe);if(he&&he.card.dueAt.getTime()>d||!n3(_,W))continue;const le=Math.min(5,B.get(fe)?.size??0),nt=he?he.card.scheduleStatus==="learning"?0:1:R.has(_.id)?2:3,vt=he?he.card.dueAt.getTime()-le*864e5:0;K.push({word:_,skill:W,unit:he,priority:nt,order:vt})}K.sort((_,W)=>_.priority-W.priority||_.order-W.order);let L=m-S.size,F=g-N.size-H,k=v>0?v*60:1/0;const Q=[],G=new Set;for(const _ of K)if(!G.has(_.word.id)&&!(k<Lf(_)&&Q.length)&&!(_.priority===3&&L<=0)&&!(_.priority>0&&_.priority<3&&F<=0)&&(G.add(_.word.id),_.priority===3&&L--,_.priority>0&&_.priority<3&&F--,Q.push({word:_.word,skill:_.skill,unit:_.unit}),k-=Lf(_),k<=0))break;return Q}function M0(l,u){const r=l[u.skill]??={count:0,correct:0};r.count++,u.correct&&r.correct++}function l3(l,u){const r=l[Ka(u)]?0:1;let c=0;for(;l[Ka(ru(u,-r-c))];)c++;return c}function i3(l,u,r,c=0,f=Date.now()){const d=c>0?ru(f,1-c):0,m=new Map(l.filter(_=>!_.deleted&&!_.archived).map(_=>[_.id,_])),g=new Set,v=new Set,p=new Set,N=Object.create(null),S=Object.create(null),D=Object.create(null);let x=0;for(const _ of u){if(_.deleted||!m.has(_.wordId))continue;g.add(_.wordId);const W=N1(_,f);W===Va[3]&&["read","recall","listen","sentence","context","cloze"].includes(_.skill)&&v.add(_.wordId),W===Va[4]&&p.add(_.wordId);const fe=_.card.dueAt.getTime();if(fe<=f)x++;else{const he=Ka(fe);N[he]=(N[he]??0)+1}}for(const _ of p)v.delete(_);const B={},H={},R=new Map,q=new Map,K=new Map;let L=0,F=0;for(const _ of r){const W=m.get(_.wordId);if(!W||_.deleted||_.at>f||_.at<d)continue;const fe=Ka(_.at);S[fe]=(S[fe]??0)+1,L++,M0(B,_);const he=_.before?.card.lastReviewAt;he&&_.at-he.getTime()>=864e5&&M0(H,_);const le=["recall","sentence","cloze"].includes(_.skill)?q:["read","listen","context"].includes(_.skill)?K:void 0;if(le&&(le.get(_.wordId)?.at??-1)<=_.at&&le.set(_.wordId,_),_.correct)F++;else{const nt=_.error||"Забыл";D[nt]=(D[nt]??0)+1;const vt=R.get(_.wordId)??{word:W,errors:0,dates:new Set};vt.errors++,vt.dates.add(fe),R.set(_.wordId,vt)}}const k=Array.from(R.values(),({word:_,errors:W,dates:fe})=>({word:_,errors:W,days:fe.size})).sort((_,W)=>W.days-_.days||W.errors-_.errors),Q=Array.from(q.values()).filter(_=>_.correct).length,G=Array.from(K.values()).filter(_=>_.correct&&!q.get(_.wordId)?.correct).length;return{total:m.size,newWords:m.size-g.size,known:v.size,active:Q,passive:G,today:S[Ka(f)]??0,due:x,count:L,correct:F,accuracy:L?Math.round(F/L*100):null,calendar:S,forecast:N,bySkill:B,delayed:H,difficult:k,errors:D,streak:l3(S,f)}}const U1={compact:!1,theme:"dark",level:"A2",name:"Ученик",minutes:10,newLimit:12,reviewLimit:100,retention:.9,voice:"",rate:1,auto:!1,extension:!1,streak:!0},xn=AE(()=>({page:"learn",modal:null,prefs:U1,user:null,config:_f,busy:!1,toast:"",filter:""})),ga=xn.setState,Cn=(l,u)=>ga({modal:l,draft:u}),ha=l=>{ga({page:l,modal:null,filter:""}),window.scrollTo(0,0)};let C0;function Rn(l){ga({toast:l}),clearTimeout(C0),C0=window.setTimeout(()=>ga({toast:""}),4400)}function B1(l){Rn(l instanceof Error?l.message:"Не удалось выполнить действие")}function H1(l){const u={...xn.getState().prefs,...l};ga({prefs:u}),V.meta.put({key:"prefs",value:u})}async function u3(){const l=await KE();await V.transaction("rw",V.meta,V.words,async()=>{if(!await V.meta.get("initialized")){const c=Date.now();!l&&!await V.words.count()&&await V.words.bulkAdd(RE.map((f,d)=>su({...f,collection:"Стартовый набор",createdAt:c-d}))),await V.meta.put({key:"initialized",value:!0})}});const u={...U1,...(await V.meta.get("prefs"))?.value};ga({user:l,prefs:u});const r=new URLSearchParams(location.search);if(r.has("text")||r.has("url")){const c=(r.get("text")||"").slice(0,8e3);Cn("add",su({original:c,url:(r.get("url")||"").slice(0,8e3),source:(r.get("title")||"").slice(0,8e3)})),history.replaceState(null,"","/")}}function s3(){const l=xn(g=>g.prefs),[u,r]=z.useState(Date.now);z.useEffect(()=>{const g=setInterval(()=>r(Date.now()),15e3);return()=>clearInterval(g)},[]);const c=Js(()=>V.words.orderBy("createdAt").reverse().toArray(),[]),f=Js(()=>V.units.toArray(),[]),d=Js(()=>V.reviews.orderBy("at").reverse().toArray(),[]),m=Js(async()=>(await V.meta.get("session"))?.value,[]);return z.useMemo(()=>{if(!c||!f||!d)return;const g=Date.now(),v=c.filter(q=>!q.archived),p=new Map(f.map(q=>[q.id,q])),N=new Map(c.map(q=>[q.id,q])),S=new Map;for(const q of f)(!S.has(q.wordId)||q.skill==="read")&&S.set(q.wordId,q);const D=i3(v,f,d,0,g),x={...l,now:g},B=O0(v,f,d,{...x,skill:"mixed"}),H=m&&!m.finished&&m.done.length<m.entries.length;async function R(q="mixed",K=v){if(H&&!confirm("Завершить текущую сессию и начать новую? Все оценки сохранятся."))return;const L=O0(K,f,d,{...x,skill:q,now:Date.now()});if(!L.length){Rn("Нет доступных заданий. Проверьте переводы, дневной лимит и даты повторения.");return}const F={mode:q,entries:L.map(k=>({id:k.word.id,skill:k.skill})),done:[]};await V.meta.put({key:"session",value:F}),ha("session")}return{words:c,active:v,unitMap:p,wordMap:N,primary:S,units:f,reviews:d,session:m,running:H,totals:D,plan:B,start:R,now:g}},[c,f,d,l,m,u])}function r3(l,u){return l.find(r=>r.id!==u.id&&Lt(r.lemma)===Lt(u.lemma)&&(!u.translation||!r.translation||Lt(r.translation)===Lt(u.translation)))}function c3(l){const u=(l.original||l.lemma||"").trim(),r={...fr(u),...l,original:u};return su({...r,lemma:r.lemma||u,pending:!r.translation?.trim()})}async function o3(l){const u=[];await V.transaction("rw",V.words,async()=>{const r=await V.words.toArray();for(const c of l){const f=c3(c);!f.lemma||r.some(d=>d.id===f.id)||r3(r,f)||(r.push(f),u.push(f))}await V.words.bulkAdd(u)}),Rn("Добавлено карточек — "+u.length+(l.length>u.length?" · Пропущено — "+(l.length-u.length):"")),ud.enabled&&f3(u.filter(r=>r.pending))}async function f3(l){if(!l.length||xn.getState().busy)return;const u=l.filter(c=>c.original.length<=2e3&&c.context.length<=4e3),r=l.length-u.length;l=u,ga({busy:!0});try{for(let c=0;c<l.length;c+=5){const f=l.slice(c,c+5),d=await ud.cards(f.map(m=>({original:m.original,context:m.context,level:xn.getState().prefs.level})));await V.transaction("rw",V.words,async()=>{for(const[m,g]of f.entries()){const v=await V.words.get(g.id);if(!v||v.updatedAt!==g.updatedAt)continue;const p=su({...g,...d[m],pending:!1,updatedAt:Date.now()});for(const N of Object.keys(g))g[N]&&N!=="updatedAt"&&N!=="pending"&&!(N==="lemma"&&g.lemma===g.original)&&Object.assign(p,{[N]:g[N]});await V.words.put(p)}})}Rn(r?"Слишком длинные карточки остались в очереди · "+r:"Карточки дополнены")}catch(c){B1(c)}finally{ga({busy:!1})}}const d3=_e({id:ou(),original:Ze().trim().min(1).max(2e3),collection:Ze().max(500),createdAt:Gt().int().min(0).max(864e13),source:Ze().max(8e3),context:Ze().max(8e3),contextRu:Ze().max(8e3).optional(),url:Ze().max(8e3),timestamp:Gt().nonnegative().optional()});function h3(l){z.useEffect(()=>{if(!l)return;async function u(r){if(r.origin!==location.origin||r.source!==window||(r.data?.type==="wort:ready"&&xn.getState().prefs.extension&&window.postMessage({type:"wort:words",words:l.active.map(f=>({lemma:f.lemma,translation:f.translation,known:N1(l.primary.get(f.id))==="Запомнено"}))},location.origin),r.data?.type!=="wort:capture"))return;const c=d3.array().min(1).max(50).safeParse(r.data.items);c.success&&(await o3(c.data),window.postMessage({type:"wort:ack",ids:c.data.map(f=>f.id)},location.origin))}return window.addEventListener("message",u),()=>window.removeEventListener("message",u)},[l])}function m3(l){z.useEffect(()=>{if(!l)return;let u=!1;async function r(){if(!(!navigator.onLine||u)){u=!0;try{(await WE()).conflicts&&Rn("Есть конфликты. Сохраните локальные копии в профиле.")}catch{Rn("Синхронизация отложена. Изменения сохранены на устройстве.")}finally{u=!1}}}r();const c=setInterval(r,6e4);return window.addEventListener("online",r),()=>{clearInterval(c),window.removeEventListener("online",r)}},[l])}const $3=(l,u,r)=>l.get(Za(u.id,r)),P3=["Забыл","Сложно","Хорошо","Легко"],eD=l=>new Date(l).toLocaleString("ru-RU",{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}),N0=l=>l.toLocaleString("ru-RU");function tD({w:l}){return T.jsxs("span",{lang:"de",children:[T.jsx("span",{className:["der","die","das"].includes(l.article)?l.article:"",children:l.article}),l.article?" ":"",l.lemma]})}const g3=Object.keys(ti).slice(15,25);function nD({w:l}){const u=g3.filter(r=>l[r]);return T.jsxs("div",{className:"stack",children:[l.plural&&T.jsxs("div",{children:["Мн. ч. · ",l.plural]}),l.meanings&&T.jsx("div",{children:l.meanings}),l.contextMeaning&&T.jsxs("p",{children:["В этом контексте — ",l.contextMeaning]}),[{de:l.context,ru:l.contextRu},{de:l.example,ru:l.exampleRu}].map(({de:r,ru:c},f)=>r&&T.jsxs("div",{className:"example",children:[T.jsxs("div",{className:"row",children:[T.jsx("span",{lang:"de",children:r}),T.jsx(p3,{text:r})]}),c&&T.jsx("p",{className:"muted",children:c})]},f)),l.examples&&T.jsx("p",{className:"whitespace-pre-line",children:l.examples}),l.collocations&&T.jsx("p",{children:l.collocations}),u.length>0&&T.jsxs("details",{children:[T.jsx("summary",{children:"Грамматика"}),u.map(r=>T.jsxs("div",{className:"pair",children:[T.jsx("span",{className:"muted",children:ti[r]})," ",l[r]]},r))]})]})}function v3(){return window.speechSynthesis?.getVoices().filter(l=>/^de(-|_)/i.test(l.lang))||[]}function y3(l){const u=v3();if(!u.length){Rn("Немецкий голос недоступен. Установите голос Deutsch в настройках устройства.");return}const{rate:r,voice:c}=xn.getState().prefs,f=new SpeechSynthesisUtterance(l);f.voice=u.find(d=>d.voiceURI===c)||u[0],f.lang=f.voice.lang,f.rate=r,f.onerror=d=>{["interrupted","canceled"].includes(d.error)||Rn("Озвучить текст не удалось")},speechSynthesis.cancel(),speechSynthesis.speak(f)}function p3({text:l}){return T.jsx("button",{type:"button",className:"icon",title:"Прослушать","aria-label":"Прослушать",onClick:()=>y3(l),children:T.jsx(rw,{})})}function aD({onText:l}){const[u,r]=z.useState();z.useEffect(()=>()=>u?.abort(),[u]);const c=window,f=c.SpeechRecognition||c.webkitSpeechRecognition;return f?T.jsx("button",{className:"icon",type:"button",title:"Надиктовать по-немецки",onClick:()=>{if(u){u.abort();return}if(!confirm("Браузер может передать запись сервису распознавания речи. Включить микрофон?"))return;const d=new f;d.lang="de-DE",d.onresult=m=>l(m.results[0][0].transcript),d.onerror=()=>Rn("Не удалось распознать речь"),d.onend=()=>r(void 0),d.start(),r(d)},children:T.jsx($2,{color:u?"salmon":void 0})}):null}function lD(l){try{const u=new URL(l.url);return["https:","http:"].includes(u.protocol)?(l.timestamp!=null&&/(^|\.)(youtube\.com|youtu\.be)$/i.test(u.hostname)&&u.searchParams.set("t",Math.floor(l.timestamp)+"s"),u.href):void 0}catch{return}}const b3=[["read",W2,"Карточки","Слово и перевод","#c0abff"],["recall",uw,"Воспроизведение","Вспомните слово","#8dcbff"],["listen",J2,"Аудирование","Слушайте и пишите","#ffb47e"],["article",sw,"Артикли","Выберите der, die, das","#f3a5cc"],["cloze",V2,"Пропуски","Дополните фразу","#90e6cd"],["grammar",iw,"Грамматика","Формы и падежи","#c0abff"],["context",K0,"Контекст","Переведите фразу","#8dcbff"],["sentence",I2,"Предложения","Используйте слово","#ffb47e"],["spell",tw,"Правописание","Пишите по памяти","#f3a5cc"]];function S3({d:l}){const[u,r]=z.useState(!1),{totals:c,plan:f,running:d,session:m,now:g}=l,v=xn(R=>R.prefs),p=d?m.entries.slice(m.done.length):f.map(R=>({id:R.word.id,skill:R.skill})),N=p.filter(R=>!l.primary.has(R.id)).length,S=d?m.done.length:0,D=d?Math.ceil(p.length*.42):t3(f),x=new Date(g).toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"}),B=()=>d?ha("session"):p.length?l.start():l.words.length?ha("dictionary"):Cn("add"),H=c.today/(c.today+p.length||1);return T.jsxs(T.Fragment,{children:[T.jsxs("section",{className:"hero",children:[T.jsxs("div",{className:"hero-date row",children:[T.jsx(Y2,{size:16}),x[0].toUpperCase()+x.slice(1)]}),T.jsx("h2",{children:d?"Продолжим занятие?":!p.length&&c.today?"План выполнен":"План на сегодня"}),T.jsx("div",{className:"metrics",children:[[p.length-N,"К повторению"],[N,"Новых слов"],[(D?"≈ "+D:"0")+" мин","На занятие"]].map(([R,q])=>T.jsxs("div",{children:[T.jsx("strong",{children:R}),T.jsx("span",{children:q})]},q))}),T.jsxs("div",{className:"row hero-actions",children:[T.jsxs("button",{className:"btn primary",onClick:B,children:[T.jsx(nw,{size:16,fill:"currentColor"}),d?"Продолжить":p.length?"Начать обучение":l.words.length?"Открыть словарь":"Добавить слово"]}),d?T.jsxs("span",{children:[S," из ",m.entries.length]}):T.jsxs("label",{className:"duration row",children:[T.jsx(Z2,{size:17}),v.minutes?v.minutes+" мин":"Без лимита",T.jsx(yf,{size:16}),T.jsx("select",{"aria-label":"Длительность",value:v.minutes,onChange:R=>H1({minutes:+R.target.value}),children:[5,10,15,30,0].map(R=>T.jsx("option",{value:R,children:R?R+" мин":"Без лимита"},R))})]})]})]}),T.jsxs("div",{className:"between section-title",children:[T.jsx("h2",{children:"Режимы практики"}),T.jsxs("button",{className:"link",onClick:()=>r(!u),"aria-expanded":u,children:[u?"Свернуть":"Все режимы",T.jsx(yf,{size:17,className:u?"rotate-180":""})]})]}),T.jsx("div",{className:"mode-grid",children:b3.slice(0,u?void 0:4).map(([R,q,K,L,F])=>T.jsxs("button",{className:"mode panel",onClick:()=>l.start(R),children:[T.jsxs("div",{className:"between",children:[T.jsx("div",{className:"mode-icon",style:{background:F+"1c",color:F},children:T.jsx(q,{size:25,strokeWidth:1.85})}),T.jsx(Q2,{size:18})]}),T.jsx("strong",{children:K}),T.jsx("span",{children:L})]},R))}),T.jsxs("div",{className:"between section-title",children:[T.jsx("h2",{children:"Мой прогресс"}),T.jsxs("button",{className:"link",onClick:()=>ha("stats"),children:["Статистика",T.jsx(P0,{size:17})]})]}),T.jsxs("div",{className:"panel progress",children:[T.jsxs("div",{className:"daily row",children:[T.jsx("div",{className:"donut",style:{background:"conic-gradient(var(--accent) "+H*360+"deg,var(--line) 0)"},children:T.jsxs("b",{children:[Math.round(H*100),"%"]})}),T.jsxs("div",{children:[T.jsx("strong",{children:"Цель на день"}),T.jsxs("span",{children:[c.today," из ",c.today+p.length," заданий"]})]})]}),T.jsx("div",{className:"week",children:Array.from({length:7},(R,q)=>{const K=ru(g,q-(new Date(g).getDay()+6)%7),L=c.calendar[Ka(K)]||0;return T.jsxs("div",{className:K===ru(g)?"today":"",title:new Date(K).toLocaleDateString("ru-RU")+" · "+L,children:[T.jsx("span",{children:["Пн","Вт","Ср","Чт","Пт","Сб","Вс"][q]}),T.jsx("div",{className:L?"checked":"",children:L?T.jsx(K2,{size:16}):null})]},q)})}),T.jsxs("button",{className:"known row",onClick:()=>ha("dictionary"),children:[T.jsx(J0,{size:26}),T.jsxs("div",{children:[T.jsxs("strong",{children:[N0(c.known)," ",T.jsxs("span",{children:["из ",N0(c.total)]})]}),T.jsx("span",{children:"Запомнено слов"})]}),T.jsx(G2,{size:16})]})]})]})}const w3=z.lazy(()=>Il(()=>import("./Dictionary-D9wWeRb3.js"),__vite__mapDeps([0,1,2,3,4,5]))),A3=z.lazy(()=>Il(()=>import("./Editor-DAVhr06O.js").then(l=>l.E),__vite__mapDeps([2,1,3]))),E3=z.lazy(()=>Il(()=>import("./Session-Ck0N5oXc.js"),__vite__mapDeps([6,1,7,4,5]))),D3=z.lazy(()=>Il(()=>import("./Settings-DIYGLwI0.js"),__vite__mapDeps([8,1,9,3,4,5]))),z3=z.lazy(()=>Il(()=>import("./Tutor-BMA2UN9k.js"),__vite__mapDeps([10,1,4,5,11]))),T3=z.lazy(()=>Il(()=>import("./Stats-ChikEL4G.js"),__vite__mapDeps([12,1,9,4,5,13]))),O3={learn:"Учить",dictionary:"Словарь",stats:"Статистика",tutor:"ИИ-преподаватель",session:"Тренировка"},M3={add:"Добавить слово",edit:"Изменить карточку",word:"Карточка слова",profile:"Профиль",settings:"Настройки",backup:"Импорт и экспорт",capture:"Из текста или фото",ai:"Настройки ИИ"},C3=[["learn",F2,"Учить"],["add",aw,"Добавить"],["dictionary",K0,"Словарь"],["tutor",lw,"ИИ-преподаватель"],["stats",J0,"Статистика"]],N3=new N2({defaultOptions:{mutations:{retry:!1,networkMode:"always"}}});function _3(){const{page:l,modal:u,prefs:r,user:c,toast:f,busy:d}=xn(),m=s3();return m3(c),h3(m),z.useEffect(()=>{document.documentElement.dataset.theme=r.theme},[r.theme]),z.useEffect(()=>{const g=v=>{!u&&v.altKey&&v.code==="KeyN"&&(v.preventDefault(),Cn("add"))};return window.addEventListener("keydown",g),()=>window.removeEventListener("keydown",g)},[u]),m?T.jsx(HS,{reducedMotion:"user",children:T.jsxs("div",{className:"shell "+(r.compact?"compact":""),children:[T.jsxs("aside",{children:[T.jsxs("div",{className:"brand between",children:[T.jsxs("button",{onClick:()=>ha("learn"),className:"row",children:[T.jsx("img",{alt:"",src:"/icon.svg"}),"Wort"]}),T.jsx("button",{className:"icon","aria-label":"Свернуть меню",onClick:()=>H1({compact:!r.compact}),children:r.compact?T.jsx(ew,{}):T.jsx(P2,{})})]}),T.jsx("nav",{children:C3.map(([g,v,p])=>T.jsxs("button",{title:p,"aria-current":g===l?"page":void 0,className:"nav "+g+(g===l?" selected":""),onClick:()=>g==="add"?Cn("add"):ha(g),children:[T.jsx(v,{}),T.jsx("span",{children:p}),g==="dictionary"&&T.jsx("small",{children:m.active.length})]},g))}),T.jsxs("div",{className:"side-bottom",children:[T.jsxs("button",{className:"nav",title:"Настройки",onClick:()=>Cn("settings"),children:[T.jsx(Fv,{}),T.jsx("span",{children:"Настройки"})]}),T.jsxs("button",{title:"Профиль",className:"profile row",onClick:()=>Cn("profile"),children:[T.jsx("b",{className:"avatar",children:(r.name||"У")[0].toUpperCase()}),T.jsxs("span",{children:[r.name||"Ученик",T.jsx("small",{children:c?"Облачный профиль":"Локальный профиль"})]}),T.jsx(P0,{size:17})]})]})]}),T.jsxs("main",{children:[T.jsxs("header",{className:"between",children:[T.jsxs("div",{className:"row",children:[T.jsx("h1",{className:l==="tutor"?"wide-title":"",children:O3[l]}),!navigator.onLine&&T.jsx(cw,{size:17})]}),T.jsxs("div",{className:"row top-actions",children:[r.streak&&T.jsxs("button",{className:"row streak",title:"Дни занятий подряд",onClick:()=>ha("stats"),children:[T.jsx(X2,{size:20,fill:"#ffae68",stroke:"#ffae68"}),m.totals.streak]}),T.jsxs("button",{className:"row course",onClick:()=>Cn("profile"),children:[T.jsx("i",{}),T.jsx("span",{children:"Немецкий"}),r.level,T.jsx(yf,{size:16})]}),T.jsx("button",{className:"icon mobile","aria-label":"Настройки",onClick:()=>Cn("settings"),children:T.jsx(Fv,{})})]})]}),T.jsx(z.Suspense,{fallback:T.jsx(Ps,{}),children:T.jsx(qS.div,{initial:{opacity:0,y:4},animate:{opacity:1,y:0},transition:{duration:.18},children:l==="learn"?T.jsx(S3,{d:m}):l==="dictionary"?T.jsx(w3,{d:m}):l==="session"?T.jsx(E3,{d:m}):l==="stats"?T.jsx(T3,{d:m}):T.jsx(z3,{d:m})},l)})]}),u&&T.jsx(tE,{title:M3[u],close:()=>Cn(null),children:T.jsx(z.Suspense,{fallback:T.jsx(Ps,{}),children:["add","edit","word","capture"].includes(u)?T.jsx(A3,{d:m}):T.jsx(D3,{d:m})})},u),(f||d)&&T.jsx("div",{className:"toast",role:"status",children:f||T.jsxs(T.Fragment,{children:["Дополняю карточки… ",T.jsx("button",{onClick:()=>ud.cancel(),children:"Отмена"})]})})]})}):T.jsx(Ps,{})}function Ps(){return T.jsx("div",{className:"skeleton",role:"status",children:"Загрузка…"})}const Gf=l2.createRoot(document.getElementById("root"));Gf.render(T.jsx(Ps,{}));window.addEventListener("unhandledrejection",l=>B1(l.reason));u3().then(()=>Gf.render(T.jsx(i2,{client:N3,children:T.jsx(_3,{})}))).catch(()=>Gf.render(T.jsx("div",{className:"empty",children:"Не удалось открыть хранилище. Проверьте доступ к IndexedDB и обновите страницу."})));export{J3 as $,ti as A,eD as B,C1 as C,nD as D,P3 as E,ha as F,$3 as G,PE as H,v3 as I,y3 as J,Q3 as K,X3 as L,aD as M,tD as N,I3 as O,aw as P,V3 as Q,P0 as R,lw as S,H1 as T,U1 as U,rw as V,N0 as W,ow as X,Js as Y,_f as Z,ga as _,nw as a,K3 as a0,F3 as a1,W3 as a2,ZE as a3,cf as a4,ir as a5,U3 as a6,iu as a7,O2 as a8,rt as a9,j3 as aa,Ht as ab,B3 as ac,Ka as ad,F2 as ae,K0 as af,I2 as ag,G2 as ah,i3 as ai,ru as aj,Y2 as ak,J0 as al,X2 as am,fr as an,ud as b,we as c,p3 as d,f3 as e,z1 as f,N1 as g,Rn as h,Y3 as i,V as j,Va as k,q3 as l,Z3 as m,Lt as n,Cn as o,c3 as p,su as q,o3 as r,DE as s,r3 as t,xn as u,G3 as v,g3 as w,L3 as x,lD as y,B1 as z};
+`:"\uFEFF")+_1.unparse(f,{delimiter:l==="csv"?",":"	",escapeFormulae:/^[\s\u0000-\u001f]*[=+@\-]/})})}function Bf(l){const u=l.lemma?.trim()||l.original?.trim()||"";if(!u)throw new Error("Пропущено слово");const r=u.match(/^(der|die|das)\s+(\S+)$/i),c=fr(u)||{},f=c.lemma??r?.[2]??u,d=c.article??r?.[1].toLowerCase()??"",m=l.translation?.trim()||c.translation||"";return dr(su({...c,...l,lemma:l.original?u:f,original:l.original||u,article:l.article??d,translation:m,pending:!m}))}const Hf=new Map([["de","lemma"],["german","lemma"],["немецкий","lemma"],["deutsch","lemma"],["front","lemma"],["word","lemma"],["слово","lemma"],["ru","translation"],["russian","translation"],["русский","translation"],["back","translation"],["trans","translation"]]);for(const l of lr)Hf.set(Lt(l),l),Hf.set(Lt(ti[l]),l);function LE(l){const u=l.replace(/^(#(?:separator|html|tags column|columns|deck column|notetype column|guid column):[^\n]*\n)+/i,""),c=u.split(/\r?\n/,1)[0].replace(/"(?:[^"]|"")*"/g,""),f=c.includes("	")?"	":c.match(/[,;]/)?.[0]??",",d=_1.parse(u,{delimiter:f,skipEmptyLines:"greedy"});if(d.errors.length)throw new Error("Неверные кавычки в строке "+((d.errors[0].row??0)+1));const m=d.data;if(!m.length)throw new Error("Нет строк для импорта");let g=m[0].map(v=>Hf.get(Lt(v)));return(g.includes("lemma")||g.includes("original"))&&g.includes("translation")?m.shift():g=["lemma","translation","example","tags"],m.map(v=>{const p={};return g.forEach((N,S)=>{N&&v[S]!=null&&(p[N]=v[S].trim())}),Bf(p)})}function GE(l,u){if(l.length>5e7)throw new Error("Размер файла превышает 50 млн символов");const r=l.trim(),c=r.startsWith("{")||r.startsWith("["),f=c?JSON.parse(r):null;if(c&&!Array.isArray(f))return qE(x1.parse(f));if(u)throw new Error("Для восстановления нужна полная копия Wort в JSON");const d=Array.isArray(f)?f.map(m=>{if(typeof m=="string")return Bf({lemma:m});if(!m||typeof m!="object")throw new Error("Ожидается список слов");return Bf(Object.fromEntries(lr.filter(g=>typeof m[g]=="string").map(g=>[g,m[g]])))}):LE(r);if(!d.length)throw new Error("Нет слов для импорта");return{format:"wort",version:1,words:d,units:[],reviews:[]}}function E0(l){return JSON.stringify([Lt(z1(l)),Lt(l.translation)])}function qf(l,u){return{...l,id:Za(u,l.skill),wordId:u}}function QE(l,u){return{...l,wordId:u,before:l.before&&qf(l.before,u),after:qf(l.after,u)}}async function J3(l,u="merge"){let r;try{r=GE(l,u==="replace")}catch(c){throw c instanceof PS?new Error("Некорректные данные в поле "+c.issues[0]?.path.join(".")):c instanceof SyntaxError?new Error("Некорректный JSON"):c}return V.transaction("rw",V.words,V.units,V.reviews,V.meta,async()=>{if(u==="replace")return await V.words.clear(),await V.units.clear(),await V.reviews.clear(),await V.meta.delete("session"),await V.words.bulkAdd(r.words),await V.units.bulkAdd(r.units),await V.reviews.bulkAdd(r.reviews),{added:r.words.length,skipped:0};const c=await V.words.toArray(),f=new Set(c.map(D=>D.id)),d=new Map(c.map(D=>[E0(D),D.id])),m=new Map,g=[];for(const D of r.words){const x=E0(D),B=f.has(D.id)?D.id:d.get(x);m.set(D.id,B??D.id),B||(g.push(D),d.set(x,D.id))}await V.words.bulkAdd(g);const v=new Map;for(const D of r.units){const x=qf(D,m.get(D.wordId));(v.get(x.id)?.updatedAt??-1/0)<x.updatedAt&&v.set(x.id,x)}const p=Array.from(v.values()),N=await V.units.bulkGet(p.map(D=>D.id));await V.units.bulkPut(p.filter((D,x)=>!N[x]||N[x].updatedAt<D.updatedAt));const S=await V.reviews.bulkGet(r.reviews.map(D=>D.id));return await V.reviews.bulkAdd(r.reviews.filter((D,x)=>!S[x]).map(D=>QE(D,m.get(D.wordId)))),{added:g.length,skipped:r.words.length-g.length}})}const D0=void 0,VE=URL.canParse(D0)?new URL(D0):null,W3=!1;""+VE?.host;async function YE(){throw new Error("Для входа настройте Supabase")}async function KE(){return null}async function ZE(){}const XE=_e({key:Ze().regex(/^(?:words|units|reviews)\/[a-zA-Z0-9:-]{36,70}$/),version:ou(),change_no:nu().positive().optional(),payload:x0()});function k1(l,u){const[r,c]=l.split("/");if(u===null)return null;const f=r==="units"?ar.parse(u):r==="reviews"?M1.parse(u):dr(sr.parse(u));if(f.id!==c)throw new Error("Идентификаторы данных не совпадают");return f}async function FE(l,u){return l.transaction("r",l.tables,async()=>{const[r,c]=await Promise.all([l.outbox.bulkGet(u),l.versions.bulkGet(u)]);return Promise.all(r.flatMap((f,d)=>{if(!f)return[];const{key:m,nonce:g}=f,[v,p]=m.split("/");return[l.table(v).get(p).then(N=>({key:m,version:g,base:c[d]?.version??null,payload:v==="words"&&N?R1(N):k1(m,N??null)}))]}))})}async function JE(l,u){const r={sent:0,received:0,conflicts:0},c=50;async function f(g,v){const p=ct(XE).parse(g);if(!v&&p.some((S,D)=>!S.change_no||S.change_no<=(p[D-1]?.change_no??0)))throw new Error("Сервер вернул неверный порядок изменений");const N=new Map(v?.map(S=>[S.key,S]));if(v&&(new Set(p.map(S=>S.key)).size!==p.length||v.length!==p.length||p.some(S=>!N.has(S.key))))throw new Error("Сервер подтвердил неполный пакет");return await l.transaction("rw",l.tables,async S=>{l.pulling.add(S.idbtrans);for(const D of p){const{key:x,version:B}=D,[H,R]=x.split("/"),q=await l.versions.get(x),K=await l.outbox.get(x),L=N.get(x);if(L&&B===L.version){if((q?.version??null)!==L.base&&q?.version!==B)continue;await l.versions.put({key:x,version:B}),K?.nonce===L.version&&await l.outbox.delete(x),r.sent++;continue}if(K&&K.nonce!==L?.version||L&&(!K||(q?.version??null)!==L.base)||!L&&q?.version===B)continue;const F=k1(x,D.payload);L&&(await l.conflicts.add({key:x,nonce:L.version,at:Date.now(),data:L.payload}),await l.outbox.delete(x),r.conflicts++),F===null?await l.table(H).delete(R):await l.table(H).put(F),await l.versions.put({key:x,version:B}),r.received++}!v&&p.length&&await l.meta.put({key:"syncCursor",value:p.at(-1).change_no})}),p}const d=await l.outbox.toCollection().primaryKeys();for(let g=0;g<d.length;g+=c){const v=await FE(l,d.slice(g,g+c));v.length&&await f(await u.push(v),v)}let m=Number((await l.meta.get("syncCursor"))?.value??0);for(;;){const g=await f(await u.pull(m,c));if(g.length<c)break;const v=g[g.length-1].change_no;if(v<=m)throw new Error("Сервер повторил страницу");m=v}return r}async function z0(l){const u=await YE(),r=l.account;if(r==="guest"||!await ZE())throw new Error("Сначала войдите в аккаунт");return JE(l,{async push(c){const{data:f,error:d}=await u.rpc("wort_push",{account:r,batch:c}).abortSignal(AbortSignal.timeout(3e4));if(d)throw d;return f},async pull(c,f){const{data:d,error:m}=await u.from("wort_state").select("key,version,payload,change_no").eq("owner_id",r).gt("change_no",c).order("change_no").limit(f).abortSignal(AbortSignal.timeout(3e4));if(m)throw m;return d}})}let df;function WE(){const l=V;return df??=(navigator.locks?navigator.locks.request("sync-"+l.name,async()=>await z0(l)).then(u=>u):z0(l)).finally(()=>{df=void 0}),df}const Ws=l=>Lt(l).replace(/[.!?…]+$/u,"").trim().replaceAll("ё","е"),T0=/^(der|die|das|dem|den|des|ein|eine|einer|eines|einem|einen)(?: |$)/u;function j1(l,u){if(Math.abs(l.length-u.length)>1||Math.max(l.length,u.length)<4)return!1;if(l.length<u.length)return j1(u,l);let r=0;for(;r<l.length&&l[r]===u[r];)r++;return l.length>u.length?l.slice(r+1)===u.slice(r):l.slice(r+1)===u.slice(r+1)||l[r]===u[r+1]&&l[r+1]===u[r]&&l.slice(r+2)===u.slice(r+2)}function I3(l,u,r=[]){const c=Ws(l),f=(Array.isArray(u)?u:[u]).map(Ws).filter(Boolean);if(!c)return{correct:!1,error:"Нет ответа",message:"Вспомните слово или откройте ответ."};if(f.includes(c))return{correct:!0,message:"Верно!"};if(r.some(g=>Ws(g)===c))return{correct:!0,message:"Подходит и этот вариант."};const d=f.concat(r.map(Ws).filter(Boolean));if(d.some(g=>g.replace(T0,"")===c.replace(T0,"")))return{correct:!1,error:"Артикль",message:"Проверьте артикль, род и падеж."};if(d.some(g=>j1(c,g)))return{correct:!1,error:"Опечатка",message:"Похоже на опечатку. Сравните написание с образцом."};const m=g=>g.split(" ").sort().join(" ");return c.includes(" ")&&d.some(g=>m(g)===m(c))?{correct:!1,error:"Порядок слов",message:"Слова совпали. Проверьте позицию глагола и порядок слов."}:{correct:!1,error:"Другой ответ",message:"Ответ отличается от образца. Если ваш вариант подходит, скорректируйте оценку."}}function IE(l){const u=[];function r(f,d){d.trim()&&u.push({prompt:l.lemma+" · "+f,answer:d})}if(r("Partizip II",l.participle),r("Präteritum, er/sie/es",l.past),r("Präsens, er/sie/es",l.present),r("Вспомогательный глагол в Perfekt",l.auxiliary),r("Отделяемая приставка",l.prefix),r("Сравнительная степень",l.comparative),r("Превосходная степень",l.superlative),l.plural){const f=l.plural.replace(/^die /i,"");u.push({prompt:l.lemma+" · множественное число",answer:[f,"die "+f]})}if(["der","die","das"].includes(l.article)&&(r("Определённый артикль, Akkusativ ед. ч.",l.article==="der"?"den":l.article),r("Определённый артикль, Dativ ед. ч.",l.article==="die"?"der":"dem"),r("Определённый артикль, Genitiv ед. ч.",l.article==="die"?"der":"des")),l.government){const f=l.government.match(/\b(an|auf|um|aus|in|zu|mit|von|über|nach|vor|für|bei|gegen|unter|durch|als)\b/iu);f&&r("Вставьте предлог · "+l.government.replace(f[0],"___"),f[0])}const c=l.example.replace(/[.?!]+$/,"").split(/\s+/);if(c.length>=4&&c.length<=12&&!/[,:;.!?]/.test(c.join(" "))&&l.exampleRu){const f=[...c.slice(1).reverse(),c[0]];u.push({prompt:"Восстановите порядок слов из примера · "+l.exampleRu+" · "+f.join(" / "),answer:l.example})}return u}function $E(l,u,r){const c=[l.lemma,l.original,l.participle,l.past,l.present,l.plural,l.comparative,l.superlative];for(const f of c){if(!f||f.length>120||Lt(f)===Lt(u))continue;const d=new RegExp("(?<![\\p{L}\\p{N}])"+f.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![\\p{L}\\p{N}])","giu"),m=u.match(d);if(!m)continue;const g=u.replace(d,"___");if(new RegExp("\\p{L}","u").test(g))return{prompt:g+" · "+(r||l.translation),answer:m[0]}}}function PE(l,u,r=0){const c=[];if(u==="grammar"&&c.push(...IE(l)),u==="article"&&["der","die","das"].includes(l.article)&&c.push({prompt:l.lemma,answer:l.article}),u==="context"||u==="cloze"){for(const[f,d]of[[l.example,l.exampleRu],[l.context,l.contextRu]])if(f.trim())if(u==="context")d.trim()&&c.push({prompt:f,answer:d});else{const m=$E(l,f,d);m&&c.push(m)}}return c[r%c.length]}const e3={read:15,recall:25,listen:30,article:10,grammar:25,cloze:25,sentence:60,context:40,spell:25},Lf=l=>e3[l.skill]+(l.unit?0:10);function t3(l){return Math.ceil(l.reduce((u,r)=>u+Lf(r),0)/60)}function n3(l,u){return["article","grammar","cloze","context"].includes(u)?!!PE(l,u):!0}function a3(l,u,r,c){if(l!=="mixed")return[l];if(!u.length)return["read"];const f=u.map(m=>m.skill);return u.some(m=>m.updatedAt>r-864e5)||(u.find(m=>m.skill==="read")?.card.scheduleStatus==="review"&&!f.includes("recall")?f.push("recall"):!f.includes("cloze")&&u.some(m=>(c.get(m.id)?.size??0)>=2)&&f.push("cloze")),f}function O0(l,u,r,c={}){const{skill:f="read",now:d=Date.now(),newLimit:m=20,reviewLimit:g=100,minutes:v=0}=c,p=ru(d),N=new Set,S=new Set,D=new Set,x=new Set,B=new Map;for(const _ of r)if(!(_.deleted||_.at>d)&&(_.at>=p?_.before?_.before.card.scheduleStatus==="review"&&N.add(_.after.id):(S.add(_.wordId),D.add(_.after.id)):x.add(_.wordId),!_.correct)){const W=B.get(_.after.id)??new Set;W.add(Ka(_.at)),B.set(_.after.id,W)}for(const _ of x)S.delete(_);const H=D.size-S.size,R=new Map,q=new Map;for(const _ of u){if(_.deleted)continue;const W=R.get(_.wordId)??[];W.push(_),R.set(_.wordId,W),q.set(_.id,_)}const K=[];for(const _ of l)if(!(_.deleted||_.archived||!_.lemma.trim()||!_.translation.trim()))for(const W of a3(f,R.get(_.id)??[],d,B)){const fe=Za(_.id,W),he=q.get(fe);if(he&&he.card.dueAt.getTime()>d||!n3(_,W))continue;const le=Math.min(5,B.get(fe)?.size??0),nt=he?he.card.scheduleStatus==="learning"?0:1:R.has(_.id)?2:3,vt=he?he.card.dueAt.getTime()-le*864e5:0;K.push({word:_,skill:W,unit:he,priority:nt,order:vt})}K.sort((_,W)=>_.priority-W.priority||_.order-W.order);let L=m-S.size,F=g-N.size-H,k=v>0?v*60:1/0;const Q=[],G=new Set;for(const _ of K)if(!G.has(_.word.id)&&!(k<Lf(_)&&Q.length)&&!(_.priority===3&&L<=0)&&!(_.priority>0&&_.priority<3&&F<=0)&&(G.add(_.word.id),_.priority===3&&L--,_.priority>0&&_.priority<3&&F--,Q.push({word:_.word,skill:_.skill,unit:_.unit}),k-=Lf(_),k<=0))break;return Q}function M0(l,u){const r=l[u.skill]??={count:0,correct:0};r.count++,u.correct&&r.correct++}function l3(l,u){const r=l[Ka(u)]?0:1;let c=0;for(;l[Ka(ru(u,-r-c))];)c++;return c}function i3(l,u,r,c=0,f=Date.now()){const d=c>0?ru(f,1-c):0,m=new Map(l.filter(_=>!_.deleted&&!_.archived).map(_=>[_.id,_])),g=new Set,v=new Set,p=new Set,N=Object.create(null),S=Object.create(null),D=Object.create(null);let x=0;for(const _ of u){if(_.deleted||!m.has(_.wordId))continue;g.add(_.wordId);const W=N1(_,f);W===Va[3]&&["read","recall","listen","sentence","context","cloze"].includes(_.skill)&&v.add(_.wordId),W===Va[4]&&p.add(_.wordId);const fe=_.card.dueAt.getTime();if(fe<=f)x++;else{const he=Ka(fe);N[he]=(N[he]??0)+1}}for(const _ of p)v.delete(_);const B={},H={},R=new Map,q=new Map,K=new Map;let L=0,F=0;for(const _ of r){const W=m.get(_.wordId);if(!W||_.deleted||_.at>f||_.at<d)continue;const fe=Ka(_.at);S[fe]=(S[fe]??0)+1,L++,M0(B,_);const he=_.before?.card.lastReviewAt;he&&_.at-he.getTime()>=864e5&&M0(H,_);const le=["recall","sentence","cloze"].includes(_.skill)?q:["read","listen","context"].includes(_.skill)?K:void 0;if(le&&(le.get(_.wordId)?.at??-1)<=_.at&&le.set(_.wordId,_),_.correct)F++;else{const nt=_.error||"Забыл";D[nt]=(D[nt]??0)+1;const vt=R.get(_.wordId)??{word:W,errors:0,dates:new Set};vt.errors++,vt.dates.add(fe),R.set(_.wordId,vt)}}const k=Array.from(R.values(),({word:_,errors:W,dates:fe})=>({word:_,errors:W,days:fe.size})).sort((_,W)=>W.days-_.days||W.errors-_.errors),Q=Array.from(q.values()).filter(_=>_.correct).length,G=Array.from(K.values()).filter(_=>_.correct&&!q.get(_.wordId)?.correct).length;return{total:m.size,newWords:m.size-g.size,known:v.size,active:Q,passive:G,today:S[Ka(f)]??0,due:x,count:L,correct:F,accuracy:L?Math.round(F/L*100):null,calendar:S,forecast:N,bySkill:B,delayed:H,difficult:k,errors:D,streak:l3(S,f)}}
+import { navigation } from "../navigation.js"
+import { createHome } from "../home.js"
+const U1 = {
+    compact: !1,
+    theme: "dark",
+    level: "A2",
+    name: "Ученик",
+    minutes: 10,
+    newLimit: 12,
+    reviewLimit: 100,
+    retention: 0.9,
+    voice: "",
+    rate: 1,
+    auto: !1,
+    extension: !1,
+    streak: !0,
+  },
+  xn = AE(() => ({
+    page: "learn",
+    modal: null,
+    prefs: U1,
+    user: null,
+    config: _f,
+    busy: !1,
+    toast: "",
+    filter: "",
+  })),
+  ga = xn.setState,
+  Cn = (l, u) => ga({ modal: l, draft: u }),
+  ha = (l, filter="") => {
+    ;(ga({ page: l, modal: null, filter: typeof filter==="string"?filter:"" }), window.scrollTo(0, 0))
+  }
+let C0
+function Rn(l) {
+  ;(ga({ toast: l }), clearTimeout(C0), (C0 = window.setTimeout(() => ga({ toast: "" }), 4400)))
+}
+function B1(l) {
+  if(l?.name==="QuotaExceededError"){Rn("На устройстве мало места. Сохраните резервную копию словаря.");return}
+  Rn(l instanceof Error ? l.message : "Не удалось выполнить действие")
+}
+function H1(l) {
+  const u = { ...xn.getState().prefs, ...l }
+  ;(ga({ prefs: u }), V.meta.put({ key: "prefs", value: u }))
+}
+async function u3() {
+  const l = await KE()
+  await V.transaction("rw", V.meta, V.words, async () => {
+    if (!(await V.meta.get("initialized"))) {
+      const c = Date.now()
+      ;(!l &&
+        !(await V.words.count()) &&
+        (await V.words.bulkAdd(
+          RE.map((f, d) => su({ ...f, collection: "Стартовый набор", createdAt: c - d })),
+        )),
+        await V.meta.put({ key: "initialized", value: !0 }))
+    }
+  })
+  const u = { ...U1, ...(await V.meta.get("prefs"))?.value }
+  ga({ user: l, prefs: u })
+  const r = new URLSearchParams(location.search)
+  if (r.has("text") || r.has("url")) {
+    const c = (r.get("text") || "").slice(0, 8e3)
+    ;(Cn(
+      "add",
+      su({
+        original: c,
+        url: (r.get("url") || "").slice(0, 8e3),
+        source: (r.get("title") || "").slice(0, 8e3),
+      }),
+    ),
+      history.replaceState(null, "", "/"))
+  }
+}
+function s3() {
+  const l = xn((g) => g.prefs),
+    [u, r] = z.useState(Date.now)
+  z.useEffect(() => {
+    const refresh = () => {if(!document.hidden)r(Date.now())}
+    document.addEventListener("visibilitychange",refresh)
+    return () => document.removeEventListener("visibilitychange",refresh)
+  }, [])
+  const c = Js(() => V.words.orderBy("createdAt").reverse().toArray(), []),
+    f = Js(() => V.units.toArray(), []),
+    d = Js(() => V.reviews.orderBy("at").reverse().toArray(), []),
+    m = Js(async () => (await V.meta.get("session"))?.value, [])
+  // Avoid rebuilding every queue every 15 seconds. Wake at due times, day changes,
+  // and at the threshold for introducing a delayed recall exercise.
+  z.useEffect(()=>{
+    const now=Date.now()
+    let wake=ru(now,1)
+    for (const unit of f||[]) {
+      const due=+unit.card.dueAt
+      const recall=unit.updatedAt+864e5
+      if(due>now)wake=Math.min(wake,due)
+      if(recall>now)wake=Math.min(wake,recall)
+    }
+    const timer=setTimeout(()=>{if(!document.hidden)r(Date.now())},Math.min(wake-now+100,300000))
+    return ()=>clearTimeout(timer)
+  },[f,u])
+  return z.useMemo(() => {
+    if (!c || !f || !d) return
+    const g = Date.now(),
+      v = c.filter((q) => !q.archived),
+      p = new Map(f.map((q) => [q.id, q])),
+      N = new Map(c.map((q) => [q.id, q])),
+      S = new Map()
+    for (const q of f) (!S.has(q.wordId) || q.skill === "read") && S.set(q.wordId, q)
+    const D = i3(v, f, d, 0, g),
+      x = { ...l, now: g },
+      B = O0(v, f, d, { ...x, skill: "mixed" }),
+      H = m && !m.finished && m.done.length < m.entries.length
+    async function R(q = "mixed", K = v) {
+      if (H && q===m.mode && K===v) return ha("session")
+      const L = O0(K, f, d, { ...x, skill: q, now: Date.now() })
+      if (!L.length) {
+        const available=K.filter(w=>!w.archived && w.translation.trim())
+        const possible=available.filter(w=>q==="mixed"||n3(w,q))
+        const next=possible.reduce((time,w)=>Math.min(time,+(p.get(Za(w.id,q))?.card.dueAt??Infinity)),Infinity)
+        Rn(!available.length?"Добавьте слова с переводом в словарь.":!possible.length?
+          (q==="article"?"Добавьте существительные с артиклями der, die или das.":q==="grammar"?"Для грамматики заполните формы слова.":"Добавьте к словам примеры с переводом."):
+          isFinite(next)&&next>Date.now()&&possible.every(w=>p.has(Za(w.id,q)))?"Следующее задание · "+new Date(next).toLocaleString("ru-RU",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}):
+          "На сегодня задания закончились. Лимиты можно изменить в настройках.")
+        return
+      }
+      if (H && !confirm("Начать новое занятие? Оценки сохранятся, текущая сессия завершится.")) return
+      const F = { mode: q, entries: L.map((k) => ({ id: k.word.id, skill: k.skill })), done: [] }
+      ;(await V.meta.put({ key: "session", value: F }), ha("session"))
+    }
+    return {
+      words: c,
+      active: v,
+      unitMap: p,
+      wordMap: N,
+      primary: S,
+      units: f,
+      reviews: d,
+      session: m,
+      running: H,
+      totals: D,
+      plan: B,
+      start: R,
+      now: g,
+    }
+  }, [c, f, d, l, m, u])
+}
+function r3(l, u) {
+  return l.find(
+    (r) =>
+      r.id !== u.id &&
+      Lt(r.lemma) === Lt(u.lemma) &&
+      (!u.translation || !r.translation || Lt(r.translation) === Lt(u.translation)),
+  )
+}
+function c3(l) {
+  const u = (l.original || l.lemma || "").trim(),
+    r = { ...fr(u), ...l, original: u }
+  return su({ ...r, lemma: r.lemma || u, pending: !r.translation?.trim() })
+}
+async function o3(l) {
+  const u = []
+  ;(await V.transaction("rw", V.words, async () => {
+    const r = await V.words.toArray()
+    for (const c of l) {
+      const f = c3(c)
+      !f.lemma || r.some((d) => d.id === f.id) || r3(r, f) || (r.push(f), u.push(f))
+    }
+    await V.words.bulkAdd(u)
+  }),
+    Rn(
+      "Добавлено карточек — " +
+        u.length +
+        (l.length > u.length ? " · Пропущено — " + (l.length - u.length) : ""),
+    ),
+    ud.enabled && f3(u.filter((r) => r.pending)))
+}
+async function f3(l) {
+  if (!l.length || xn.getState().busy) return
+  const u = l.filter((c) => c.original.length <= 2e3 && c.context.length <= 4e3),
+    r = l.length - u.length
+  ;((l = u), ga({ busy: !0 }))
+  try {
+    for (let c = 0; c < l.length; c += 5) {
+      const f = l.slice(c, c + 5),
+        d = await ud.cards(
+          f.map((m) => ({ original: m.original, context: m.context, level: xn.getState().prefs.level })),
+        )
+      await V.transaction("rw", V.words, async () => {
+        for (const [m, g] of f.entries()) {
+          const v = await V.words.get(g.id)
+          if (!v || v.updatedAt !== g.updatedAt) continue
+          const p = su({ ...g, ...d[m], pending: !1, updatedAt: Date.now() })
+          for (const N of Object.keys(g))
+            g[N] &&
+              N !== "updatedAt" &&
+              N !== "pending" &&
+              !(N === "lemma" && g.lemma === g.original) &&
+              Object.assign(p, { [N]: g[N] })
+          await V.words.put(p)
+        }
+      })
+    }
+    Rn(r ? "Слишком длинные карточки остались в очереди · " + r : "Карточки дополнены")
+  } catch (c) {
+    B1(c)
+  } finally {
+    ga({ busy: !1 })
+  }
+}
+const d3 = _e({
+  id: ou(),
+  original: Ze().trim().min(1).max(2e3),
+  collection: Ze().max(500),
+  createdAt: Gt().int().min(0).max(864e13),
+  source: Ze().max(8e3),
+  context: Ze().max(8e3),
+  contextRu: Ze().max(8e3).optional(),
+  url: Ze().max(8e3),
+  timestamp: Gt().nonnegative().optional(),
+})
+function h3(l) {
+  z.useEffect(() => {
+    if (!l) return
+    async function u(r) {
+      if (
+        r.origin !== location.origin ||
+        r.source !== window ||
+        (r.data?.type === "wort:ready" &&
+          xn.getState().prefs.extension &&
+          window.postMessage(
+            {
+              type: "wort:words",
+              words: l.active.map((f) => ({
+                lemma: f.lemma,
+                translation: f.translation,
+                known: N1(l.primary.get(f.id)) === "Запомнено",
+              })),
+            },
+            location.origin,
+          ),
+        r.data?.type !== "wort:capture")
+      )
+        return
+      const c = d3.array().min(1).max(50).safeParse(r.data.items)
+      c.success &&
+        (await o3(c.data),
+        window.postMessage({ type: "wort:ack", ids: c.data.map((f) => f.id) }, location.origin))
+    }
+    return (window.addEventListener("message", u), () => window.removeEventListener("message", u))
+  }, [l])
+}
+function m3(l) {
+  z.useEffect(() => {
+    if (!l) return
+    let u = !1
+    async function r() {
+      if (!(!navigator.onLine || u)) {
+        u = !0
+        try {
+          ;(await WE()).conflicts && Rn("Есть конфликты. Сохраните локальные копии в профиле.")
+        } catch {
+          Rn("Синхронизация отложена. Изменения сохранены на устройстве.")
+        } finally {
+          u = !1
+        }
+      }
+    }
+    r()
+    const c = setInterval(r, 6e4)
+    return (
+      window.addEventListener("online", r),
+      () => {
+        ;(clearInterval(c), window.removeEventListener("online", r))
+      }
+    )
+  }, [l])
+}
+const $3 = (l, u, r) => l.get(Za(u.id, r)),
+  P3 = ["Забыл", "Сложно", "Хорошо", "Легко"],
+  eD = (l) =>
+    new Date(l).toLocaleString("ru-RU", {
+      month: "short",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    }),
+  N0 = (l) => l.toLocaleString("ru-RU")
+function tD({ w: l }) {
+  return T.jsxs("span", {
+    lang: "de",
+    children: [
+      T.jsx("span", {
+        className: ["der", "die", "das"].includes(l.article) ? l.article : "",
+        children: l.article,
+      }),
+      l.article ? " " : "",
+      l.lemma,
+    ],
+  })
+}
+const g3 = Object.keys(ti).slice(15, 25)
+function nD({ w: l }) {
+  const u = g3.filter((r) => l[r])
+  return T.jsxs("div", {
+    className: "stack",
+    children: [
+      l.plural && T.jsxs("div", { children: ["Мн. ч. · ", l.plural] }),
+      l.meanings && T.jsx("div", { children: l.meanings }),
+      l.contextMeaning && T.jsxs("p", { children: ["В этом контексте — ", l.contextMeaning] }),
+      [
+        { de: l.context, ru: l.contextRu },
+        { de: l.example, ru: l.exampleRu },
+      ].map(
+        ({ de: r, ru: c }, f) =>
+          r &&
+          T.jsxs(
+            "div",
+            {
+              className: "example",
+              children: [
+                T.jsxs("div", {
+                  className: "row",
+                  children: [T.jsx("span", { lang: "de", children: r }), T.jsx(p3, { text: r })],
+                }),
+                c && T.jsx("p", { className: "muted", children: c }),
+              ],
+            },
+            f,
+          ),
+      ),
+      l.examples && T.jsx("p", { className: "whitespace-pre-line", children: l.examples }),
+      l.collocations && T.jsx("p", { children: l.collocations }),
+      u.length > 0 &&
+        T.jsxs("details", {
+          children: [
+            T.jsx("summary", { children: "Грамматика" }),
+            u.map((r) =>
+              T.jsxs(
+                "div",
+                {
+                  className: "pair",
+                  children: [T.jsx("span", { className: "muted", children: ti[r] }), " ", l[r]],
+                },
+                r,
+              ),
+            ),
+          ],
+        }),
+    ],
+  })
+}
+function v3() {
+  return window.speechSynthesis?.getVoices().filter((l) => /^de(-|_)/i.test(l.lang)) || []
+}
+function y3(l) {
+  const u = v3()
+  if (!u.length) {
+    Rn("Немецкий голос недоступен. Установите голос Deutsch в настройках устройства.")
+    return
+  }
+  const { rate: r, voice: c } = xn.getState().prefs,
+    f = new SpeechSynthesisUtterance(l)
+  ;((f.voice = u.find((d) => d.voiceURI === c) || u[0]),
+    (f.lang = f.voice.lang),
+    (f.rate = r),
+    (f.onerror = (d) => {
+      ;["interrupted", "canceled"].includes(d.error) || Rn("Озвучить текст не удалось")
+    }),
+    speechSynthesis.cancel(),
+    speechSynthesis.speak(f))
+}
+function p3({ text: l }) {
+  return T.jsx("button", {
+    type: "button",
+    className: "icon",
+    title: "Прослушать",
+    "aria-label": "Прослушать",
+    onClick: () => y3(l),
+    children: T.jsx(rw, {}),
+  })
+}
+function aD({ onText: l }) {
+  const [u, r] = z.useState()
+  z.useEffect(() => () => u?.abort(), [u])
+  const c = window,
+    f = c.SpeechRecognition || c.webkitSpeechRecognition
+  return f
+    ? T.jsx("button", {
+        className: "icon",
+        type: "button",
+        title: "Надиктовать по-немецки",
+        onClick: () => {
+          if (u) {
+            u.abort()
+            return
+          }
+          if (!confirm("Браузер может передать запись сервису распознавания речи. Включить микрофон?")) return
+          const d = new f()
+          ;((d.lang = "de-DE"),
+            (d.onresult = (m) => l(m.results[0][0].transcript)),
+            (d.onerror = () => Rn("Не удалось распознать речь")),
+            (d.onend = () => r(void 0)),
+            d.start(),
+            r(d))
+        },
+        children: T.jsx($2, { color: u ? "salmon" : void 0 }),
+      })
+    : null
+}
+function lD(l) {
+  try {
+    const u = new URL(l.url)
+    return ["https:", "http:"].includes(u.protocol)
+      ? (l.timestamp != null &&
+          /(^|\.)(youtube\.com|youtu\.be)$/i.test(u.hostname) &&
+          u.searchParams.set("t", Math.floor(l.timestamp) + "s"),
+        u.href)
+      : void 0
+  } catch {
+    return
+  }
+}
+const b3 = [
+  ["read", W2, "Карточки", "Слово и перевод", "#c0abff"],
+  ["recall", uw, "Воспроизведение", "Вспомните слово", "#8dcbff"],
+  ["listen", J2, "Аудирование", "Слушайте и пишите", "#ffb47e"],
+  ["article", sw, "Артикли", "Выберите der, die, das", "#f3a5cc"],
+  ["cloze", V2, "Пропуски", "Дополните фразу", "#90e6cd"],
+  ["grammar", iw, "Грамматика", "Формы и падежи", "#c0abff"],
+  ["context", K0, "Контекст", "Переведите фразу", "#8dcbff"],
+  ["sentence", I2, "Предложения", "Используйте слово", "#ffb47e"],
+  ["spell", tw, "Правописание", "Пишите по памяти", "#f3a5cc"],
+]
+const S3 = createHome({
+  React:z, useApp:xn, go:ha, open:Cn, change:H1, modes:b3, estimate:t3, dayKey:Ka, dayStart:ru,
+  Calendar:Y2, Play:nw, Clock:Z2, Down:yf, Right:P0, Check:K2, Arrow:Q2, Chart:J0, Speak:p3, Name:tD, check:I3
+})
+const w3 = z.lazy(() => Il(() => import("./Dictionary-D9wWeRb3.js"), __vite__mapDeps([0, 1, 2, 3, 4, 5]))),
+  A3 = z.lazy(() => Il(() => import("./Editor-DAVhr06O.js").then((l) => l.E), __vite__mapDeps([2, 1, 3]))),
+  E3 = z.lazy(() => Il(() => import("./Session-Ck0N5oXc.js"), __vite__mapDeps([6, 1, 7, 4, 5]))),
+  D3 = z.lazy(() => Il(() => import("./Settings-DIYGLwI0.js"), __vite__mapDeps([8, 1, 9, 3, 4, 5]))),
+  z3 = z.lazy(() => Il(() => import("./Tutor-BMA2UN9k.js"), __vite__mapDeps([10, 1, 4, 5, 11]))),
+  T3 = z.lazy(() => Il(() => import("./Stats-ChikEL4G.js"), __vite__mapDeps([12, 1, 9, 4, 5, 13]))),
+  O3 = {
+    learn: "Учить",
+    dictionary: "Словарь",
+    stats: "Статистика",
+    tutor: "ИИ-преподаватель",
+    session: "Тренировка",
+  },
+  M3 = {
+    add: "Добавить слово",
+    edit: "Изменить карточку",
+    word: "Карточка слова",
+    profile: "Профиль",
+    settings: "Настройки",
+    backup: "Импорт и экспорт",
+    capture: "Из текста или фото",
+    ai: "Настройки ИИ",
+  },
+  C3 = [
+    ["learn", F2, "Учить"],
+    ["add", aw, "Добавить"],
+    ["dictionary", K0, "Словарь"],
+    ["tutor", lw, "ИИ-преподаватель"],
+    ["stats", J0, "Статистика"],
+  ],
+  N3 = new N2({ defaultOptions: { mutations: { retry: !1, networkMode: "always" } } })
+function _3() {
+  const { page: l, modal: u, prefs: r, user: c, toast: f, busy: d } = xn(),
+    m = s3()
+  const [online, updateOnline]=z.useState(navigator.onLine)
+  z.useEffect(()=>{
+    const refresh=()=>updateOnline(navigator.onLine)
+    window.addEventListener("online",refresh)
+    window.addEventListener("offline",refresh)
+    return ()=>{window.removeEventListener("online",refresh);window.removeEventListener("offline",refresh)}
+  },[])
+  return (
+    m3(c),
+    h3(m),
+    z.useEffect(() => {
+      document.documentElement.dataset.theme = r.theme
+        document.querySelector('meta[name=theme-color]').content=r.theme==="light"?"#f6f7f9":"#101113"
+    }, [r.theme]),
+    z.useEffect(() => {
+      const g = (v) => {
+        !u && v.altKey && v.code === "KeyN" && (v.preventDefault(), Cn("add"))
+      }
+      return (window.addEventListener("keydown", g), () => window.removeEventListener("keydown", g))
+    }, [u]),
+    m
+      ? T.jsx(HS, {
+          reducedMotion: "user",
+          children: T.jsxs("div", {
+            className: "shell " + (r.compact ? "compact" : ""),
+            children: [
+              T.jsxs("aside", {
+                children: [
+                  T.jsxs("div", {
+                    className: "brand between",
+                    children: [
+                      T.jsxs("button", {
+                        onClick: () => ha("learn"),
+                        className: "row",
+                        children: [T.jsx("img", { alt: "", src: "/icon.svg" }), "Wort"],
+                      }),
+                      T.jsx("button", {
+                        className: "icon",
+                        "aria-label": "Свернуть меню",
+                        onClick: () => H1({ compact: !r.compact }),
+                        children: r.compact ? T.jsx(ew, {}) : T.jsx(P2, {}),
+                      }),
+                    ],
+                  }),
+                  T.jsx("nav", {
+                    children: C3.map(([g, v, p]) =>
+                      T.jsxs(
+                        "button",
+                        {
+                          title: p,
+                          "aria-current": g === l ? "page" : void 0,
+                          className: "nav " + g + (g === l ? " selected" : ""),
+                          onClick: () => (g === "add" ? Cn("add") : ha(g)),
+                          children: [
+                            T.jsx(v, {}),
+                            T.jsx("span", { children: p }),
+                            g === "dictionary" && T.jsx("small", { children: m.active.length }),
+                          ],
+                        },
+                        g,
+                      ),
+                    ),
+                  }),
+                  T.jsxs("div", {
+                    className: "side-bottom",
+                    children: [
+                      T.jsxs("button", {
+                        className: "nav",
+                        title: "Настройки",
+                        onClick: () => Cn("settings"),
+                        children: [T.jsx(Fv, {}), T.jsx("span", { children: "Настройки" })],
+                      }),
+                      T.jsxs("button", {
+                        title: "Профиль",
+                        className: "profile row",
+                        onClick: () => Cn("profile"),
+                        children: [
+                          T.jsx("b", { className: "avatar", children: (r.name || "У")[0].toUpperCase() }),
+                          T.jsxs("span", {
+                            children: [
+                              r.name || "Ученик",
+                              T.jsx("small", { children: c ? "Облачный профиль" : "Локальный профиль" }),
+                            ],
+                          }),
+                          T.jsx(P0, { size: 17 }),
+                        ],
+                      }),
+                    ],
+                  }),
+                ],
+              }),
+              T.jsxs("main", {
+                children: [
+                  T.jsxs("header", {
+                    className: "between",
+                    children: [
+                      T.jsxs("div", {
+                        className: "row",
+                        children: [
+                          T.jsx("h1", { className: l === "tutor" ? "wide-title" : "", children: O3[l] }),
+                          !online && T.jsx(cw, { size: 17, "aria-label":"Офлайн", role:"img" }),
+                        ],
+                      }),
+                      T.jsxs("div", {
+                        className: "row top-actions",
+                        children: [
+                          r.streak &&
+                            T.jsxs("button", {
+                              className: "row streak",
+                              title: "Дни занятий подряд",
+                              onClick: () => ha("stats"),
+                              children: [
+                                T.jsx(X2, { size: 20, fill: "#ffae68", stroke: "#ffae68" }),
+                                m.totals.streak,
+                              ],
+                            }),
+                          T.jsxs("button", {
+                            className: "row course", "aria-label":"Немецкий · "+r.level+" · Профиль",
+                            onClick: () => Cn("profile"),
+                            children: [
+                              T.jsx("i", {}),
+                              T.jsx("span", { children: "Немецкий" }),
+                              r.level,
+                              T.jsx(yf, { size: 16 }),
+                            ],
+                          }),
+                          T.jsx("button", {
+                            className: "icon mobile",
+                            "aria-label": "Настройки",
+                            onClick: () => Cn("settings"),
+                            children: T.jsx(Fv, {}),
+                          }),
+                        ],
+                      }),
+                    ],
+                  }),
+                  T.jsx(z.Suspense, {
+                    fallback: T.jsx(Ps, {}),
+                    children: T.jsx(
+                      qS.div,
+                      {
+                        initial: { opacity: 0.86, y: 3 },
+                        animate: { opacity: 1, y: 0 },
+                        transition: { duration: 0.12 },
+                        children:
+                          l === "learn"
+                            ? T.jsx(S3, { d: m })
+                            : l === "dictionary"
+                              ? T.jsx(w3, { d: m })
+                              : l === "session"
+                                ? T.jsx(E3, { d: m })
+                                : l === "stats"
+                                  ? T.jsx(T3, { d: m })
+                                  : T.jsx(z3, { d: m }),
+                      },
+                      l,
+                    ),
+                  }),
+                ],
+              }),
+              u &&
+                T.jsx(
+                  tE,
+                  {
+                    title: M3[u],
+                    close: () => Cn(null),
+                    children: T.jsx(z.Suspense, {
+                      fallback: T.jsx(Ps, {}),
+                      children: ["add", "edit", "word", "capture"].includes(u)
+                        ? T.jsx(A3, { d: m })
+                        : T.jsx(D3, { d: m }),
+                    }),
+                  },
+                  u,
+                ),
+              (f || d) &&
+                T.jsx("div", {
+                  className: "toast",
+                  role: "status",
+                  children:
+                    f ||
+                    T.jsxs(T.Fragment, {
+                      children: [
+                        "Дополняю карточки… ",
+                        T.jsx("button", { onClick: () => ud.cancel(), children: "Отмена" }),
+                      ],
+                    }),
+                }),
+            ],
+          }),
+        })
+      : T.jsx(Ps, {})
+  )
+}
+function Ps() {
+  return T.jsx("div", { className: "skeleton", role: "status", children: "Загрузка…" })
+}
+class Recovery extends z.Component {
+  state={failed:false}
+  static getDerivedStateFromError(){return {failed:true}}
+  render(){
+    return this.state.failed?T.jsxs("div",{className:"empty stack",children:[
+      T.jsx("h2",{children:"Не удалось открыть раздел"}),
+      T.jsx("p",{children:"Проверьте соединение и обновите страницу. Не очищайте данные сайта."}),
+      T.jsx("button",{className:"btn primary mx-auto",onClick:()=>location.reload(),children:"Обновить страницу"})
+    ]}):this.props.children
+  }
+}
+const Gf = l2.createRoot(document.getElementById("root"))
+Gf.render(T.jsx(Ps, {}))
+window.addEventListener("unhandledrejection", (l) => B1(l.reason))
+u3()
+  .then(() => {
+    try { navigation(xn, O3) } catch { /* History may be disabled in embedded views. */ }
+    if (navigator.serviceWorker?.controller) {
+      navigator.serviceWorker.addEventListener("controllerchange", () => Rn("Wort обновлён. Когда закончите, перезагрузите страницу."))
+    }
+  })
+  .then(() => Gf.render(T.jsx(i2, { client: N3, children: T.jsx(Recovery,{children:T.jsx(_3, {})}) })))
+  .catch(() =>
+    Gf.render(
+      T.jsx("div", {
+        className: "empty",
+        children: "Не удалось открыть хранилище. Проверьте доступ к IndexedDB и обновите страницу.",
+      }),
+    ),
+  )
+export {
+  J3 as $,
+  ti as A,
+  eD as B,
+  C1 as C,
+  nD as D,
+  P3 as E,
+  ha as F,
+  $3 as G,
+  PE as H,
+  v3 as I,
+  y3 as J,
+  Q3 as K,
+  X3 as L,
+  aD as M,
+  tD as N,
+  I3 as O,
+  aw as P,
+  V3 as Q,
+  P0 as R,
+  lw as S,
+  H1 as T,
+  U1 as U,
+  rw as V,
+  N0 as W,
+  ow as X,
+  Js as Y,
+  _f as Z,
+  ga as _,
+  nw as a,
+  K3 as a0,
+  F3 as a1,
+  W3 as a2,
+  ZE as a3,
+  cf as a4,
+  ir as a5,
+  U3 as a6,
+  iu as a7,
+  O2 as a8,
+  rt as a9,
+  j3 as aa,
+  Ht as ab,
+  B3 as ac,
+  Ka as ad,
+  F2 as ae,
+  K0 as af,
+  I2 as ag,
+  G2 as ah,
+  i3 as ai,
+  ru as aj,
+  Y2 as ak,
+  J0 as al,
+  X2 as am,
+  fr as an,
+  ud as b,
+  we as c,
+  p3 as d,
+  f3 as e,
+  z1 as f,
+  N1 as g,
+  Rn as h,
+  Y3 as i,
+  V as j,
+  Va as k,
+  q3 as l,
+  Z3 as m,
+  Lt as n,
+  Cn as o,
+  c3 as p,
+  su as q,
+  o3 as r,
+  DE as s,
+  r3 as t,
+  xn as u,
+  G3 as v,
+  g3 as w,
+  L3 as x,
+  lD as y,
+  B1 as z,
+}

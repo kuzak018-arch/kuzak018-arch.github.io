@@ -1,0 +1,175 @@
+/* Adaptive study controls for the session component. */
+.study .practice-card {
+  gap: 16px;
+}
+.practice-card .practice-meta {
+  text-align: left;
+  gap: 14px;
+}
+.practice-meta small {
+  text-align: right;
+}
+.practice-meta span {
+  font-weight: 550;
+}
+.practice-card .practice-back,
+.practice-card .practice-back > .stack {
+  gap: 10px;
+}
+.practice-back .example .row {
+  justify-content: space-between;
+}
+.practice-back .practice-solution {
+  color: var(--accent);
+}
+.practice-card .question form {
+  gap: 10px;
+}
+.practice-tools {
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+.practice-tools .link {
+  min-height: 44px;
+}
+.practice-tools:has(.practice-letters) {
+  justify-content: space-between;
+}
+.practice-card .practice-letters {
+  gap: 4px;
+}
+.practice-card .question .practice-letters .btn {
+  padding: 0;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 17px;
+}
+.practice-back details p {
+  margin-block: 8px;
+}
+.practice-card .practice-back .ratings {
+  margin: 0;
+  gap: 8px;
+}
+.practice-card .ratings .btn {
+  min-height: 60px;
+  line-height: 1.35;
+}
+.practice-card .ratings .btn:disabled {
+  opacity: 0.45;
+}
+.practice-summary .text-left button {
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  min-height: 52px;
+}
+.practice-summary .text-left small {
+  text-align: right;
+}
+.practice-summary .text-left h3 {
+  margin-bottom: 8px;
+}
+.practice-card .practice-articles .btn {
+  font-size: 17px;
+  flex: 1;
+}
+@media (min-width: 901px) {
+  .study .practice-card .question {
+    padding: 28px 0 6px;
+  }
+  .practice-card .practice-back .ratings {
+    position: sticky;
+    bottom: 0;
+    background: var(--panel);
+    padding: 10px 0;
+  }
+  .practice-card .ratings .btn:before {
+    content: attr(title);
+    font-size: 12px;
+    color: var(--muted);
+  }
+}
+@media (max-width: 900px) {
+  .study .practice-card .question {
+    padding: 16px 0 3px;
+    gap: 16px;
+  }
+  .study .practice-card .ratings {
+    gap: 6px;
+    box-shadow: 0 -4px 8px var(--panel);
+  }
+  .practice-card .practice-meta {
+    font-size: 13px;
+  }
+  .practice-card .question form input {
+    flex: 1;
+  }
+  .study .practice-card .question .long {
+    font-size: 21px;
+  }
+  .practice-card .practice-back summary {
+    text-align: left;
+    min-height: 44px;
+    line-height: 1.7;
+  }
+}
+@media (max-width: 380px) {
+  .study .practice-card .ratings {
+    gap: 4px;
+  }
+  .practice-card .practice-letters {
+    gap: 2px;
+  }
+  .practice-tools .link {
+    font-size: 12px;
+  }
+  .study .practice-card .question .practice-letters .btn {
+    min-width: 41px;
+  }
+}
+@media (max-width: 345px) {
+  .study .practice-card .ratings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    position: static;
+  }
+  .study .practice-card .ratings button {
+    flex-direction: row;
+    gap: 6px;
+    min-height: 47px;
+  }
+  .practice-tools:has(.practice-letters) {
+    justify-content: center;
+  }
+  .study > .between .link {
+    gap: 2px;
+    font-size: 12px;
+  }
+  .study > .between {
+    gap: 4px;
+  }
+}
+.practice-card .practice-guidance {
+  font-size: 13px;
+}
+.practice-card .practice-back .link {
+  min-height: 44px;
+}
+.practice-card .practice-back .link:not(:focus-visible) {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.practice-card .ratings .btn:disabled {
+  cursor: not-allowed;
+}
+.practice-card .ratings .btn:disabled:hover {
+  transform: none;
+}
+.practice-unavailable {
+  padding: clamp(16px, 4vw, 28px);
+  overflow-wrap: anywhere;
+}
+.practice-unavailable small {
+  color: var(--muted);
+}

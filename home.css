@@ -1,0 +1,303 @@
+/* Dashboard, independent of the generated application shell. */
+.home .hero {
+  border: 1px solid #ffffff0d;
+  isolation: isolate;
+}
+.home .hero progress {
+  display: block;
+  width: min(365px, 100%);
+  height: 5px;
+  margin-top: 16px;
+  background: #ffffff25;
+}
+.home .hero progress::-webkit-progress-bar {
+  background: #ffffff25;
+}
+.home .hero progress::-webkit-progress-value {
+  background: #b8f58f;
+}
+.hero.rest h2 {
+  margin-bottom: 10px;
+}
+.rest-note {
+  max-width: 38ch;
+  min-height: 60px;
+  color: #dcdeed;
+  margin-bottom: 16px;
+  text-wrap: pretty;
+}
+.session-step {
+  font-size: 14px;
+  padding: 8px 10px;
+}
+.pending-link {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px 16px;
+  color: var(--accent);
+  background: var(--soft);
+  border-radius: 14px;
+  font-weight: 550;
+}
+.home .progress {
+  grid-template-columns: 1fr 1.4fr 0.95fr;
+}
+.home .week > div > div {
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 500;
+  min-width: 28px;
+  min-height: 28px;
+}
+.home .daily {
+  text-align: left;
+}
+.home .daily strong,
+.home .known strong {
+  font-size: 21px;
+  margin-bottom: 2px;
+}
+.today-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 15px;
+  background: var(--soft);
+  color: var(--accent);
+}
+.home-extra {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+.home-extra > .panel {
+  padding: 20px 24px;
+  min-width: 0;
+}
+.home-extra > .panel:only-child {
+  grid-column: 1/-1;
+}
+.home-extra h2 {
+  font-size: 19px;
+}
+.quick-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.quick-panel > .between {
+  min-height: 38px;
+}
+.quick-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.quick-tabs button {
+  padding: 9px 13px;
+  border-radius: 11px;
+  color: var(--muted);
+  background: var(--up);
+  font-size: 14px;
+}
+.quick-tabs button[aria-pressed='true'] {
+  color: var(--accent);
+  background: var(--soft);
+}
+.quick-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+.quick-card strong {
+  font-size: 20px;
+}
+.quick-card .example {
+  font-size: 14px;
+}
+.quick-card .btn {
+  margin-left: auto;
+}
+.quick-answer button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 19px;
+  font-weight: 600;
+  text-align: left;
+}
+.quick-answer p {
+  margin-top: 6px;
+  font-size: 14px;
+}
+.recent > .row {
+  gap: 0;
+}
+.recent > .row + .row {
+  border-top: 1px solid var(--line);
+}
+.recent .row button:first-child {
+  text-align: left;
+  flex: 1;
+  padding: 10px 0;
+}
+.recent .row button:first-child > span {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.recent .row button:first-child > span[lang] {
+  font-size: 16px;
+  font-weight: 570;
+}
+.recent .muted {
+  font-size: 14px;
+}
+.recent .row button:first-child:hover {
+  color: var(--accent);
+}
+[data-theme='light'] .mode-icon {
+  filter: none;
+}
+[data-theme='light'] .mode-icon svg {
+  filter: brightness(0.58);
+}
+@media (max-width: 900px) {
+  .home .progress {
+    grid-template-columns: 1fr 1fr;
+  }
+  .home .daily,
+  .home .known {
+    gap: 10px;
+  }
+  .home-extra > .panel {
+    padding: 16px;
+  }
+  .quick-tabs button {
+    padding: 9px 10px;
+    min-height: 44px;
+  }
+  .home .week {
+    grid-column: span 2;
+  }
+  .home .mode {
+    border-radius: 18px;
+  }
+}
+@media (max-width: 700px) {
+  .home-extra {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .home-extra h2 {
+    font-size: 18px;
+  }
+  .home-extra > .panel {
+    padding: 12px 16px;
+  }
+  .quick-card {
+    padding-bottom: 4px;
+  }
+  .quick-card .between {
+    flex-wrap: wrap;
+  }
+  .home .hero {
+    padding-top: 18px;
+  }
+  .home .hero h2 {
+    max-width: 100%;
+    font-size: clamp(22px, 6.2vw, 27px);
+    letter-spacing: -0.04em;
+  }
+  .home .hero:before {
+    background:
+      linear-gradient(0deg, #181b31 12%, #181b31ea 35%, transparent 78%),
+      linear-gradient(90deg, #191b31 0%, #191b31de 30%, #191b3166 57%, transparent 82%),
+      url(/berlin.webp) right top/auto 68% no-repeat;
+  }
+  .hero .rest-note {
+    max-width: 80%;
+    color: #fff;
+    text-shadow: 0 1px 5px #171833;
+    font-size: 14px;
+  }
+  .home .week {
+    padding-inline: 13px;
+  }
+  .home .progress strong {
+    font-size: 18px;
+  }
+  .home .daily,
+  .home .known {
+    gap: 8px;
+  }
+  .today-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+  }
+  .home .mode > span {
+    color: color-mix(in srgb, var(--muted) 83%, var(--text));
+  }
+  .home .hero .duration {
+    white-space: nowrap;
+  }
+  .home .progress {
+    padding: 14px 0;
+  }
+  header .top-actions .course {
+    gap: 6px;
+  }
+}
+@media (max-width: 380px) {
+  .home .week {
+    padding-inline: 10px;
+  }
+  .home .hero .duration {
+    font-size: 12px;
+  }
+  .home .mode strong {
+    font-size: 14px;
+  }
+  .home .daily {
+    gap: 6px;
+  }
+  .quick-tabs button {
+    font-size: 13px;
+  }
+}
+@media (max-width: 350px) {
+  .home .hero-actions .btn {
+    font-size: 12px;
+  }
+  .home .hero-actions .duration svg:first-child {
+    display: none;
+  }
+  .home .progress .daily .today-icon {
+    display: none;
+  }
+  .quick-tabs button {
+    font-size: 12px;
+  }
+}
+.home-extra .row > button:first-child,
+.quick-card strong,
+.quick-answer button {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.quick-card .example span,
+.quick-card .example p {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.quick-card .example .icon {
+  flex: none;
+}

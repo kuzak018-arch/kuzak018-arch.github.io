@@ -180,3 +180,10 @@
 @media (max-width:900px) and (prefers-reduced-motion: reduce){
   main>div[style*="opacity"] {opacity:1!important;transform:none!important}
 }
+
+/* Visible focus when using a hardware keyboard or switch control. */
+:is(input, textarea, select):focus-visible,
+.duration:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
